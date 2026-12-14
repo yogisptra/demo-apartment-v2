@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 60" fill="none">
+  <!-- Inhabit Group Façade Engineering -->
+  <g transform="translate(10, 14)">
+    <polygon points="0,30 15,4 30,30" stroke="#008080" stroke-width="3.5" fill="none"/>
+    <circle cx="15" cy="18" r="3.5" fill="#008080"/>
+  </g>
+  <text x="50" y="38" font-family="'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="3" fill="#1C1814">INHABIT</text>
+</svg>

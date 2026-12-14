@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60" fill="none">
+  <!-- Super Potato Japanese Interior Studio -->
+  <g transform="translate(8, 12)">
+    <rect x="0" y="0" width="34" height="34" fill="#1C1814" rx="4"/>
+    <text x="7" y="24" font-family="'Juana', serif" font-size="20" font-weight="700" fill="#dfc194">SP</text>
+  </g>
+  <text x="52" y="28" font-family="'Americane', 'Plus Jakarta Sans', Arial, sans-serif" font-size="14.5" font-weight="800" letter-spacing="1.2" fill="#1C1814">SUPER POTATO</text>
+  <text x="53" y="44" font-family="'Americane', Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="2" fill="#77644C">TOKYO • JAPAN</text>
+</svg>

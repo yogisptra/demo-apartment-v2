@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 60" fill="none">
+  <!-- Mitsubishi Estate 3 Red Diamonds -->
+  <g fill="#E60012">
+    <polygon points="26,10 36,27 26,44 16,27"/>
+    <polygon points="37,28 47,45 37,62 27,45" transform="translate(4, -8)"/>
+    <polygon points="15,28 25,45 15,62 5,45" transform="translate(-4, -8)"/>
+  </g>
+  <text x="68" y="38" font-family="'Americane', 'Plus Jakarta Sans', sans-serif" font-size="20" font-weight="700" letter-spacing="1.5" fill="#FFFFFF">MITSUBISHI ESTATE</text>
+</svg>

@@ -3,3 +3,11 @@ dist
 .DS_Store
 .vercel
 *.local
+backend/vendor
+backend/.env
+backend/database/*.sqlite
+backend/storage/*.key
+backend/public/storage
+backend/public/spa
+backend/bootstrap/cache/*.php
+!backend/bootstrap/cache/.gitignore

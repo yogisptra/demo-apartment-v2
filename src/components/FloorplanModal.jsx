@@ -1,13 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { X, ChevronLeft, ChevronRight, Image, FileText, Layers, MessageCircle } from 'lucide-react';
-import { UNIT_DETAILS, SITE_SETTINGS } from '../data/residenceData';
+import { useCms } from '../context/CmsContext';
 
 export default function FloorplanModal({ isOpen, unitKey = '2br', initialTab = 'floorplans', onClose }) {
+  const { unitDetails, settings } = useCms();
   const [activeTab, setActiveTab] = useState(initialTab || 'floorplans');
   const [galIdx, setGalIdx] = useState(0);
   const [fpIdx, setFpIdx] = useState(0);
 
-  const unit = UNIT_DETAILS[unitKey] || UNIT_DETAILS['2br'];
+  const unit = unitDetails[unitKey] || unitDetails['2br-a'] || unitDetails['2br'] || Object.values(unitDetails)[0];
 
   useEffect(() => {
     if (isOpen) {
@@ -33,7 +34,7 @@ export default function FloorplanModal({ isOpen, unitKey = '2br', initialTab = '
   if (!isOpen) return null;
 
   const waMsg = `Halo, saya tertarik menjadwalkan Private Viewing untuk unit ${unit.title} (${unit.size}) di Two Sudirman. Mohon informasi jadwal viewing dan unit yang tersedia.`;
-  const waUrl = `https://wa.me/${SITE_SETTINGS.whatsapp_number}?text=${encodeURIComponent(waMsg)}`;
+  const waUrl = `https://wa.me/${settings.whatsappNumber}?text=${encodeURIComponent(waMsg)}`;
 
   return (
     <div

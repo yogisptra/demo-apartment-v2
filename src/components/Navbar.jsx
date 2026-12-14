@@ -1,110 +1,108 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X, MapPin, Clock, Phone } from 'lucide-react';
-import { SITE_SETTINGS } from '../data/residenceData';
+import React, { useState } from 'react';
+import { Menu, X } from 'lucide-react';
+import { useCms } from '../context/CmsContext';
+import { BOOK_CHAPTERS } from './BookPageRail';
 
-const NAV_LINKS = [
-  { href: '#properties', label: 'PROPERTIES' },
-  { href: '#sanctuary', label: 'SANCTUARY' },
-  { href: '#advisory', label: 'ADVISORY' },
-  { href: '#contact', label: 'CONTACT' },
-];
-
-export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
+export default function Navbar({ activeIdx = 0, onNavigate }) {
+  const { settings } = useCms();
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 48);
-      const docH = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress(docH > 0 ? Math.min(100, Math.max(0, (y / docH) * 100)) : 0);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const brandName = settings.brandName || 'TWO SUDIRMAN';
+  const progressPct = ((activeIdx + 1) / BOOK_CHAPTERS.length) * 100;
+  const isLightPage = activeIdx === 2 || activeIdx === 3 || activeIdx === 5;
+
+  const bubbles = [
+    {
+      label: settings.navLocationLabel || 'LOCATION',
+      sub: 'Sudirman CBD',
+      href: settings.navLocationUrl || '#page-2',
+    },
+    {
+      label: settings.navConceptLabel || 'CONCEPT',
+      sub: 'Masterplan · Facilities',
+      href: settings.navConceptUrl || '#page-4',
+    },
+    {
+      label: settings.navUnitsLabel || 'UNITS',
+      sub: 'Room Types',
+      href: settings.navUnitsUrl || '#page-3',
+    },
+  ];
+
+  const handleLinkClick = (e, href) => {
+    if (href && href.startsWith('#') && onNavigate) {
+      e.preventDefault();
+      onNavigate(href);
+      setMobileOpen(false);
+    } else {
+      setMobileOpen(false);
+    }
+  };
 
   return (
-    <header className={`colossus-header ${scrolled ? 'is-scrolled' : ''}`}>
-      {/* Slim Architectural Top Utility Bar */}
-      <div className="colossus-topbar">
-        <div className="colossus-container colossus-topbar-inner">
-          <div className="topbar-left">
-            <span className="topbar-item">
-              <MapPin size={11} strokeWidth={1.6} />
-              <span>JL. JEND. SUDIRMAN KAV. 2 · JAKARTA CBD</span>
-            </span>
-            <span className="topbar-sep topbar-hide-sm" aria-hidden="true" />
-            <span className="topbar-item topbar-hide-sm">
-              <Clock size={11} strokeWidth={1.6} />
-              <span>PRIVATE VIEWING BY APPOINTMENT</span>
-            </span>
-          </div>
-          <a href={`tel:${SITE_SETTINGS.office_phone.replace(/\s+/g, '')}`} className="topbar-link">
-            <Phone size={11} strokeWidth={1.6} />
-            <span>{SITE_SETTINGS.office_phone}</span>
+    <header className={`patek-bubble-header ${isLightPage ? 'is-on-light' : ''} ${activeIdx > 0 ? 'is-scrolled' : ''}`}>
+      <div className="colossus-container patek-header-inner">
+        <a href="#page-1" onClick={(e) => handleLinkClick(e, '#page-1')} className="patek-wordmark">
+          {brandName}
+        </a>
+
+        {/* 3 Transparent Glass Bubble Nav Pills */}
+        <nav className="bubble-nav-group" aria-label="3 Core Pillars Navigation">
+          {bubbles.map((b) => {
+            const isExternal = b.href && b.href.startsWith('http');
+            return (
+              <a
+                key={b.label}
+                href={b.href}
+                target={isExternal ? '_blank' : undefined}
+                rel={isExternal ? 'noopener noreferrer' : undefined}
+                onClick={(e) => handleLinkClick(e, b.href)}
+                className="transparent-bubble-pill"
+              >
+                <span className="bubble-main">{b.label}</span>
+                <span className="bubble-sub">{b.sub}</span>
+              </a>
+            );
+          })}
+        </nav>
+
+        <div className="patek-header-right">
+          <a
+            href={settings.bookLinkUrl || '#page-6'}
+            onClick={(e) => handleLinkClick(e, settings.bookLinkUrl || '#page-6')}
+            className="transparent-bubble-cta"
+          >
+            BOOK VIEWING
           </a>
+          <button
+            type="button"
+            className="patek-hamburger"
+            aria-label={mobileOpen ? 'Close Menu' : 'Open Menu'}
+            onClick={() => setMobileOpen((prev) => !prev)}
+          >
+            {mobileOpen ? <X size={20} strokeWidth={1.6} /> : <Menu size={20} strokeWidth={1.6} />}
+          </button>
         </div>
       </div>
 
-      {/* Main Colossus Navigation */}
-      <div className="colossus-nav-wrap">
-        <div className="colossus-container colossus-nav-inner">
-          <a href="#home" className="colossus-wordmark">
-            TWO SUDIRMAN
-          </a>
-
-          <nav className="colossus-nav-links" aria-label="Main Navigation">
-            {NAV_LINKS.map((item) => (
-              <a key={item.href} href={item.href} className="colossus-nav-link">
-                {item.label}
-              </a>
-            ))}
-          </nav>
-
-          <div className="colossus-nav-right">
-            <a href="#properties" className="colossus-cta-pill">
-              VIEW LISTINGS
-            </a>
-            <button
-              type="button"
-              className="colossus-hamburger"
-              aria-label={mobileOpen ? 'Tutup Menu' : 'Buka Menu'}
-              onClick={() => setMobileOpen((prev) => !prev)}
-            >
-              {mobileOpen ? <X size={20} strokeWidth={1.6} /> : <Menu size={20} strokeWidth={1.6} />}
-            </button>
-          </div>
-        </div>
-
-        {/* Fine Hairline Scroll Progress Bar */}
-        <div className="colossus-progress-track" aria-hidden="true">
-          <div className="colossus-progress-fill" style={{ width: `${scrollProgress}%` }} />
-        </div>
+      {/* Book Chapter Progress Indicator Bar */}
+      <div className="colossus-progress-track" aria-hidden="true">
+        <div className="colossus-progress-fill" style={{ width: `${progressPct}%` }} />
       </div>
 
       {/* Mobile Drawer */}
       <div className={`colossus-mobile-drawer ${mobileOpen ? 'open' : ''}`}>
         <div className="colossus-container colossus-drawer-inner">
-          {NAV_LINKS.map((item) => (
+          {BOOK_CHAPTERS.map((ch) => (
             <a
-              key={item.href}
-              href={item.href}
+              key={ch.id}
+              href={`#${ch.id}`}
               className="colossus-drawer-link"
-              onClick={() => setMobileOpen(false)}
+              onClick={(e) => handleLinkClick(e, `#${ch.id}`)}
             >
-              {item.label}
+              {ch.num} &middot; {ch.label.toUpperCase()}
             </a>
           ))}
-          <a
-            href="#properties"
-            className="colossus-drawer-cta"
-            onClick={() => setMobileOpen(false)}
-          >
-            VIEW LISTINGS
-          </a>
         </div>
       </div>
     </header>

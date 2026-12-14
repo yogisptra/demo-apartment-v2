@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 60" fill="none">
+  <!-- Taspen Properti Emblem -->
+  <g transform="translate(6, 8)">
+    <circle cx="22" cy="22" r="21" fill="#003366"/>
+    <path d="M12 28L22 12L32 28H26L22 20L18 28H12Z" fill="#F37021"/>
+    <circle cx="22" cy="28" r="3.5" fill="#FFFFFF"/>
+  </g>
+  <text x="64" y="30" font-family="'Americane', 'Plus Jakarta Sans', sans-serif" font-size="16" font-weight="800" letter-spacing="1.2" fill="#FFFFFF">TASPEN PROPERTI</text>
+  <text x="65" y="46" font-family="'Americane', 'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="600" letter-spacing="2.5" fill="#C5A880">INDONESIA</text>
+</svg>

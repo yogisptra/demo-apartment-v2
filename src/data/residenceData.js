@@ -106,7 +106,7 @@ export const CURATED_LISTINGS = [
     size: '277 sqm',
     facing: 'West Facing • Senayan Sunset',
     status: 'Limited',
-    image: '/assets/images/show-units/3br/3br_01.jpg',
+    image: '/assets/images/show-units/3br/3br_02.jpg',
   },
   {
     id: '4br-b',
@@ -140,48 +140,106 @@ export const CURATED_LISTINGS = [
     size: '550 sqm',
     facing: '360° Unobstructed Jakarta Skyline',
     status: 'Signature',
-    image: '/assets/images/penthouse-real.webp',
+    image: '/assets/images/lifestyle-real.webp',
+  },
+];
+
+export const LOCATION_SLIDES = [
+  {
+    id: 'loc-aerial',
+    index: '01',
+    title: 'Sudirman Axis',
+    subtitle: 'Jl. Jend. Sudirman Kav. 2 · Golden Triangle',
+    image: '/assets/images/location-aerial.jpg',
+    position: 'center center',
+  },
+  {
+    id: 'loc-thamrin',
+    index: '02',
+    title: 'Bundaran HI',
+    subtitle: '5 Mins to Plaza Indonesia & Grand Hyatt',
+    image: '/assets/images/clean/sudirman-corridor-clean.jpg',
+    position: 'center center',
+  },
+  {
+    id: 'loc-dukuh-atas',
+    index: '03',
+    title: 'Dukuh Atas TOD',
+    subtitle: 'Direct MRT Jakarta, LRT & Rail Link Access',
+    image: '/assets/images/cta-bg-real.webp',
+    position: 'center center',
+  },
+  {
+    id: 'loc-scbd',
+    index: '04',
+    title: 'CBD Sanctuary',
+    subtitle: '3.3 Ha Tropical Podium Overlooking SCBD',
+    image: '/assets/images/outdoor-real.webp',
+    position: 'center center',
+  },
+];
+
+export const PAGE_1_TRIPTYCH = [
+  {
+    id: 'trip-location',
+    chapter: '02 · LOCATION',
+    title: 'Sudirman Golden Triangle',
+    subtitle: 'Kav. 2 Axis & Dukuh Atas MRT',
+    target: '#page-2',
+    image: '/assets/images/clean/sudirman-corridor-clean.jpg',
+  },
+  {
+    id: 'trip-concept',
+    chapter: '04 · CONCEPT',
+    title: 'Masterplan & Facilities',
+    subtitle: '50m Pool, Wellness & 3.3 Ha Park',
+    target: '#page-4',
+    image: '/assets/images/clean/pool-horizon-clean.jpg',
+  },
+  {
+    id: 'trip-units',
+    chapter: '03 · UNITS',
+    title: 'Curated Room Types',
+    subtitle: '2BR, 3BR, 4BR & Sky Penthouse',
+    target: '#page-3',
+    image: '/assets/images/show-units/3br/3br_02.jpg',
   },
 ];
 
 export const DISTRICT_SANCTUARY_CARDS = [
   {
-    id: 'lifestyle',
-    countLabel: 'LEVEL 42 CLUBHOUSE',
-    title: 'Sky Lounge & Library',
-    desc: 'Private cigar & wine cellar, executive salon, and cantilevered garden terrace above Jakarta CBD',
-    image: '/assets/images/facilities/sky-lounge-level42.jpg',
-    gallery: [
-      { src: '/assets/images/facilities/sky-lounge-level42.jpg', label: 'Sky Lounge & Curated Library Level 42' },
-      { src: '/assets/images/facilities/lifestyle-cigar-wine.jpg', label: 'Private Cigar & Wine Tasting Lounge' },
-      { src: '/assets/images/facilities/sky-terrace-level42.jpg', label: 'Botanical Cantilevered Sky Terrace' },
-      { src: '/assets/images/facilities/library-private-dining.jpg', label: 'Private Dining & Executive Boardroom' },
-    ],
-  },
-  {
     id: 'wellness',
-    countLabel: 'OLYMPIC WELLNESS',
-    title: '50m Horizon Pool',
-    desc: 'Cantilevered lap pools, hydrotherapy cabanas, and panoramic Technogym wellness suites',
-    image: '/assets/images/facilities/infinity-pool-olympic.jpg',
+    countLabel: 'OLYMPIC POOL & TERRACE',
+    title: '50m Horizon Infinity Pool',
+    desc: 'Cantilevered lap pool overlooking Jakarta skyline with sunset sky deck and private cabanas.',
+    image: '/assets/images/clean/pool-horizon-clean.jpg',
     gallery: [
-      { src: '/assets/images/facilities/infinity-pool-olympic.jpg', label: '50m Olympic Horizon Infinity Pool' },
-      { src: '/assets/images/facilities/infinity-pool-cbd.jpg', label: 'Cantilevered CBD Vista Pool' },
-      { src: '/assets/images/facilities/pool-wellness-deck.jpg', label: 'Sunken Wellness Deck & Hydrotherapy' },
-      { src: '/assets/images/facilities/gym-wellness.jpg', label: 'Technogym Panoramic Sky Fitness Suite' },
+      { src: '/assets/images/clean/pool-horizon-clean.jpg', label: '50m Olympic Horizon Infinity Pool' },
+      { src: '/assets/images/cta-bg-real.webp', label: 'Twilight Horizon Viewing Terrace' },
     ],
   },
   {
-    id: 'sanctuary',
-    countLabel: '3.3 HA GROUNDS',
-    title: 'Central Sanctuary',
-    desc: '5 mins to Bundaran HI, direct Dukuh Atas MRT/LRT link, and a serene tropical park oasis',
-    image: '/assets/images/outdoor-real.webp',
+    id: 'active',
+    countLabel: 'WELLNESS & 3.3 HA PARK',
+    title: 'Fitness & Jogging Sanctuary',
+    desc: 'Panoramic Technogym studio, outdoor sports court, and landscaped botanical jogging track.',
+    image: '/assets/images/clean/gym-wellness-clean.jpg',
     gallery: [
-      { src: '/assets/images/outdoor-real.webp', label: '3.3 Ha Tropical Botanical Sanctuary' },
-      { src: '/assets/images/facilities/active-park-tennis.jpg', label: 'Active Forest Park & Jogging Trail' },
-      { src: '/assets/images/facilities/tennis-active-court.jpg', label: 'Championship Outdoor Tennis Court' },
-      { src: '/assets/images/location-aerial.jpg', label: 'Sudirman Golden Triangle & Transit Access' },
+      { src: '/assets/images/clean/gym-wellness-clean.jpg', label: 'Technogym Panoramic Fitness Suite' },
+      { src: '/assets/images/facilities/private-dining.jpg', label: '3.3 Ha Forest Jogging Track' },
+      { src: '/assets/images/outdoor-real.webp', label: 'Botanical Podium Park & Sports Court' },
+    ],
+  },
+  {
+    id: 'lifestyle',
+    countLabel: 'LEVEL 42 SKY CLUB',
+    title: 'Sky Lounge & Private Dining',
+    desc: 'Sculptural residents club lounge, private dining salons, and executive boardroom suites.',
+    image: '/assets/images/lifestyle-real.webp',
+    gallery: [
+      { src: '/assets/images/lifestyle-real.webp', label: 'Sky Lounge Salon Level 42' },
+      { src: '/assets/images/facilities/sky-terrace-level42.jpg', label: 'Executive Boardroom & Private Lounge' },
+      { src: '/assets/images/show-units/4br/4br_01.jpg', label: 'Grand Private Entertaining Salon' },
     ],
   },
 ];
@@ -198,34 +256,34 @@ export const ADVISORY_PILLARS = [
     id: 'acquisitions',
     icon: 'key',
     title: 'Private Acquisitions',
-    desc: 'Pendampingan personal mulai dari pemilihan zona lantai, orientasi pemandangan (Monas / SCBD / Senayan), hingga akses unit prioritas di Two Sudirman.',
+    desc: 'Bespoke guidance across floor zone selection, panoramic skyline orientation, and priority unit allocations.',
   },
   {
     id: 'viewing',
     icon: 'trend',
-    title: 'Exclusive Show Unit Tour',
-    desc: 'Penjadwalan kunjungan privat by appointment di Marketing Gallery Two Sudirman untuk meninjau layout 2BR, 3BR, 4BR, dan material asli.',
+    title: 'Private Show Unit Tour',
+    desc: 'Scheduled by-appointment walkthroughs at the Marketing Gallery to inspect 2BR, 3BR, and 4BR materiality.',
   },
   {
     id: 'financing',
     icon: 'landmark',
-    title: 'Payment & KPR Structuring',
-    desc: 'Simulasi transparan skema pembayaran tunai keras, cicilan bertahap developer, hingga konsultasi KPR bank prioritas sesuai profil Anda.',
+    title: 'Payment Structuring',
+    desc: 'Transparent acquisition simulations covering cash, progressive developer installments, and priority mortgage facilities.',
   },
   {
     id: 'legacy',
     icon: 'chart',
     title: 'End-to-End Handover Care',
-    desc: 'Layanan menyeluruh dan rahasia dari reservasi unit, verifikasi dokumen legal PPJB/AJB, hingga serah terima kunci unit.',
+    desc: 'Dedicated confidential handling from unit reservation and legal verification through final key handover.',
   },
 ];
 
 export const GLOBAL_CREDENTIALS = [
-  { name: 'Mitsubishi Estate', tag: 'Lead Japanese Developer (130+ Years)' },
-  { name: 'NBBJ, USA', tag: 'Main Architect' },
+  { name: 'NBBJ, USA', tag: 'Lead Architect' },
   { name: 'ARUP, UK', tag: 'Structural & Seismic' },
   { name: 'Super Potato, Japan', tag: 'Interior Architecture' },
   { name: 'TROP, Thailand', tag: '3.3 Ha Landscape' },
+  { name: 'Surbana Jurong, Singapore', tag: 'M&E Engineering' },
 ];
 
 export const UNIT_DETAILS = {
