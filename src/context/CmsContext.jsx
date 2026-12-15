@@ -20,6 +20,14 @@ const DEFAULT_SECTIONS = {
     subtitle: 'Level',
     cta_text: 'SEARCH RESIDENCES',
   },
+  location: {
+    eyebrow: 'SUDIRMAN GOLDEN TRIANGLE',
+    title: 'The Epicenter of',
+    italic_part: 'Sudirman CBD',
+    subtitle:
+      "Positioned directly at Kav. 2 with immediate walking access to Dukuh Atas multimodal transit (MRT, LRT, Airport Rail Link) and Jakarta's premier financial corridor.",
+    image_path: '/assets/images/location-aerial.jpg',
+  },
   portfolio: {
     eyebrow: 'THE CURRENT PORTFOLIO',
     title: 'Featured',

@@ -27,15 +27,15 @@ export const HERO_SLIDES = [
     id: 'twilight-crown',
     index: '02',
     label: 'Twilight Sky Residences',
-    image: '/assets/images/penthouse-real.webp',
-    position: 'center 25%',
+    image: '/assets/images/cta-bg-real.webp',
+    position: 'center center',
   },
   {
     id: 'golden-podium',
     index: '03',
-    label: '3.3 Ha Botanical Twin Towers',
-    image: '/assets/images/hero/tower-exterior-main.jpg',
-    position: 'center 28%',
+    label: '3.3 Ha Botanical Sanctuary',
+    image: '/assets/images/outdoor-real.webp',
+    position: 'center center',
   },
 ];
 

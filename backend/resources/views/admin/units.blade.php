@@ -9,7 +9,7 @@
     <div class="card-header" style="flex-wrap:wrap;">
       <div>
         <div class="card-title">Curated Portfolio Listings ({{ $units->total() }} Units)</div>
-        <div class="card-sub">Kelola unit apartemen, harga, kategori, status, foto interior &amp; floor plans</div>
+        <div class="card-sub">Kelola unit apartemen, pilihan 4 Featured (2&times;2 Grid), harga, halaman detail (/residences/slug), foto interior &amp; floor plans</div>
       </div>
 
       <div class="toolbar-actions">
@@ -66,9 +66,19 @@
                 <span class="badge {{ $unit->is_active ? 'badge-active' : 'badge-muted' }}">
                   {{ $unit->is_active ? $unit->status : 'Hidden' }}
                 </span>
+                @if($unit->is_featured)
+                  <div style="margin-top:4px;"><span class="badge" style="background:rgba(197,168,128,0.2);color:var(--gold-light);border:1px solid rgba(197,168,128,0.4);">Featured 2&times;2</span></div>
+                @endif
               </td>
               <td class="td-actions">
                 <div class="action-group">
+                  <form method="POST" action="{{ route('admin.units.toggle-featured', $unit->id) }}">
+                    @csrf
+                    <button type="submit" class="btn btn-outline btn-sm" title="Toggle 4 Featured Grid">
+                      {{ $unit->is_featured ? 'Unfeature' : 'Feature' }}
+                    </button>
+                  </form>
+                  <a href="/residences/{{ $unit->slug }}" target="_blank" class="btn btn-outline btn-sm">Page &nearr;</a>
                   <a href="{{ route('admin.units.edit', $unit->id) }}" class="btn btn-outline btn-sm">Edit &amp; Gallery</a>
                   <form method="POST" action="{{ route('admin.units.destroy', $unit->id) }}" onsubmit="return confirm('Hapus unit ini secara permanen?');">
                     @csrf @method('DELETE')
@@ -222,6 +232,11 @@
           <label class="form-label">Description</label>
           <textarea name="description" class="form-control" placeholder="Deskripsi keunggulan unit..."></textarea>
         </div>
+
+        <label class="checkbox-row" style="margin-bottom:12px;">
+          <input type="checkbox" name="is_featured" value="1">
+          Tampilkan di 4 Featured Utama (Grid 2&times;2)
+        </label>
 
         <div class="admin-modal-footer">
           <button type="button" class="btn btn-outline" onclick="closeAdminModal('modalAddUnit')">Cancel</button>

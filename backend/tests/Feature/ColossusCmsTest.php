@@ -37,7 +37,7 @@ class ColossusCmsTest extends TestCase
             ->assertJsonStructure([
                 'settings' => ['brandName', 'whatsappNumber', 'officePhone', 'officialEmail'],
                 'seo' => ['title', 'description', 'robots', 'canonicalUrl', 'ogTitle', 'ogImage'],
-                'sections' => ['hero', 'portfolio', 'sanctuary', 'advisory', 'banner_break', 'contact'],
+                'sections' => ['hero', 'location', 'portfolio', 'sanctuary', 'advisory', 'banner_break', 'contact'],
                 'heroSlides',
                 'curatedListings',
                 'unitDetails',
@@ -84,7 +84,12 @@ class ColossusCmsTest extends TestCase
             ->assertStatus(200)
             ->assertHeader('Content-Type', 'application/xml; charset=UTF-8')
             ->assertSee('<urlset', false)
-            ->assertSee('#unit-penthouse', false);
+            ->assertSee('/residences/penthouse', false);
+
+        $this->get('/residences/2br-a')
+            ->assertStatus(200)
+            ->assertSee('2 Bedroom Type A Residence', false)
+            ->assertSee('window.__INITIAL_CMS__', false);
 
         $this->get('/robots.txt')
             ->assertStatus(200)

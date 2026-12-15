@@ -153,6 +153,10 @@ class AdminController extends Controller
         $data = $request->validate([
             'index_label' => ['required', 'string', 'max:10'],
             'title' => ['required', 'string', 'max:160'],
+            'kicker' => ['nullable', 'string', 'max:120'],
+            'description' => ['nullable', 'string', 'max:500'],
+            'cta_label' => ['nullable', 'string', 'max:80'],
+            'cta_target' => ['nullable', 'string', 'max:160'],
             'image_path' => ['nullable', 'string', 'max:255'],
             'image_file' => ['nullable', 'image', 'max:4096'],
             'object_position' => ['nullable', 'string', 'max:60'],
@@ -164,6 +168,10 @@ class AdminController extends Controller
         HeroSlide::create([
             'index_label' => $data['index_label'],
             'title' => $data['title'],
+            'kicker' => $data['kicker'] ?? null,
+            'description' => $data['description'] ?? null,
+            'cta_label' => $data['cta_label'] ?? null,
+            'cta_target' => $data['cta_target'] ?? null,
             'image_path' => $imagePath,
             'object_position' => $data['object_position'] ?: 'center center',
             'order' => $data['order'],
@@ -179,6 +187,10 @@ class AdminController extends Controller
         $data = $request->validate([
             'index_label' => ['required', 'string', 'max:10'],
             'title' => ['required', 'string', 'max:160'],
+            'kicker' => ['nullable', 'string', 'max:120'],
+            'description' => ['nullable', 'string', 'max:500'],
+            'cta_label' => ['nullable', 'string', 'max:80'],
+            'cta_target' => ['nullable', 'string', 'max:160'],
             'image_path' => ['nullable', 'string', 'max:255'],
             'image_file' => ['nullable', 'image', 'max:4096'],
             'object_position' => ['nullable', 'string', 'max:60'],
@@ -189,6 +201,10 @@ class AdminController extends Controller
         $slide->update([
             'index_label' => $data['index_label'],
             'title' => $data['title'],
+            'kicker' => $data['kicker'] ?? null,
+            'description' => $data['description'] ?? null,
+            'cta_label' => $data['cta_label'] ?? null,
+            'cta_target' => $data['cta_target'] ?? null,
             'image_path' => $uploaded ?: ($data['image_path'] ?: $slide->image_path),
             'object_position' => $data['object_position'] ?: 'center center',
             'order' => $data['order'],
@@ -300,6 +316,7 @@ class AdminController extends Controller
                 ['label' => 'Ceiling Height', 'val' => '3.2 meters clear floor-to-ceiling'],
             ],
             'order' => $data['order'] ?? (UnitType::max('order') + 1),
+            'is_featured' => $request->boolean('is_featured'),
             'is_active' => true,
         ]);
 
@@ -375,10 +392,19 @@ class AdminController extends Controller
             'description' => $data['description'] ?? '',
             'specs' => $specs,
             'order' => $data['order'],
+            'is_featured' => $request->boolean('is_featured'),
             'is_active' => $request->boolean('is_active'),
         ]);
 
         return back()->with('success', "Unit {$unit->title} berhasil disimpan.");
+    }
+
+    public function toggleUnitFeatured(int $id): RedirectResponse
+    {
+        $unit = UnitType::findOrFail($id);
+        $unit->update(['is_featured' => !$unit->is_featured]);
+        $stateLabel = $unit->is_featured ? 'ditampilkan di 4 Featured Utama' : 'dihapus dari 4 Featured Utama';
+        return back()->with('success', "{$unit->title} {$stateLabel}.");
     }
 
     public function destroyUnit(int $id): RedirectResponse
@@ -460,10 +486,31 @@ class AdminController extends Controller
     public function sanctuary()
     {
         $sanctuarySection = ContentSection::where('section_key', 'sanctuary')->first();
+        $locationSection = ContentSection::where('section_key', 'location')->first();
         $facilities = Facility::orderBy('order')->paginate(6, ['*'], 'facilities_page');
         $transits = TransitRoute::orderBy('order')->paginate(8, ['*'], 'transit_page');
 
-        return view('admin.sanctuary', compact('sanctuarySection', 'facilities', 'transits'));
+        return view('admin.sanctuary', compact('sanctuarySection', 'locationSection', 'facilities', 'transits'));
+    }
+
+    public function updateLocationSection(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'eyebrow' => ['nullable', 'string', 'max:120'],
+            'title' => ['required', 'string', 'max:120'],
+            'italic_part' => ['nullable', 'string', 'max:120'],
+            'subtitle' => ['nullable', 'string', 'max:600'],
+            'image_path' => ['nullable', 'string', 'max:255'],
+            'image_file' => ['nullable', 'image', 'max:4096'],
+        ]);
+
+        if ($uploaded = $this->storeUploadedImage($request->file('image_file'), 'location')) {
+            $data['image_path'] = $uploaded;
+        }
+        unset($data['image_file']);
+
+        ContentSection::updateOrCreate(['section_key' => 'location'], $data);
+        return back()->with('success', 'Konten & visual section Location & Connectivity berhasil diperbarui.');
     }
 
     public function updateSanctuaryCopy(Request $request): RedirectResponse

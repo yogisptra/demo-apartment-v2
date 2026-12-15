@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { ChevronLeft, ChevronRight, X, Maximize2 } from 'lucide-react';
 import { useCms } from '../context/CmsContext';
+import { useInViewReveal } from '../utils/scrollParallax';
 
 const FACILITY_METRICS = [
   { metric: '50m', title: 'Olympic Horizon Pool', sub: 'Sky podium cantilevered lap deck' },
@@ -18,6 +19,8 @@ export default function Amenities() {
   const [isDragging, setIsDragging] = useState(false);
   const [lightboxIdx, setLightboxIdx] = useState(null);
   const barTrackRef = useRef(null);
+  const sectionRef = useRef(null);
+  const isInView = useInViewReveal(sectionRef, 0.12);
   const dragRef = useRef({ active: false, startX: 0, startScroll: 0, moved: false });
 
   const facilityCategories = [
@@ -120,7 +123,12 @@ export default function Amenities() {
   }, []);
 
   return (
-    <section className="book-page book-facility-page" id="page-4" aria-label="Page 4: Modern Facilities Auto-Slider">
+    <section
+      ref={sectionRef}
+      className={`book-page book-facility-page ${isInView ? 'is-in-view' : ''}`}
+      id="page-4"
+      aria-label="Page 4: Modern Facilities Auto-Slider"
+    >
       {/* Subtle Animated Warm Architectural Background */}
       <div className="luxury-ambient luxury-ambient--light" aria-hidden="true">
         <span className="ambient-orb ambient-orb--champagne" />

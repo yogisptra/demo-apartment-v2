@@ -63,14 +63,15 @@
     <div style="margin-top:14px;">{{ $facilities->links() }}</div>
   </div>
 
-  <!-- Table 2: Transit Accessibility Milestones -->
+  <!-- Table 2: Location & Transit Accessibility -->
   <div class="card">
     <div class="card-header" style="flex-wrap:wrap;">
       <div>
-        <div class="card-title">Transit Accessibility Row ({{ $transits->total() }})</div>
-        <div class="card-sub">Daftar estimasi menit ke Bundaran HI, Dukuh Atas MRT, SCBD &amp; Senayan</div>
+        <div class="card-title">Location Showcase &amp; Transit Accessibility ({{ $transits->total() }})</div>
+        <div class="card-sub">Foto udara kawasan, judul editorial Location (Page 2), dan grid jarak transit Bundaran HI, Dukuh Atas MRT, SCBD &amp; Senayan</div>
       </div>
       <div class="toolbar-actions">
+        <button type="button" class="btn btn-outline btn-sm" onclick="openAdminModal('modalLocationCopy')">Edit Location Showcase</button>
         <button type="button" class="btn btn-primary btn-sm" onclick="openAdminModal('modalAddTransit')">+ Add Transit Route</button>
       </div>
     </div>
@@ -120,6 +121,51 @@
       </table>
     </div>
     <div style="margin-top:14px;">{{ $transits->links() }}</div>
+  </div>
+
+  <!-- MODAL: Location Showcase Copy & Aerial Photo -->
+  <div class="admin-modal-overlay" id="modalLocationCopy">
+    <div class="admin-modal-box">
+      <div class="admin-modal-header">
+        <div class="admin-modal-title">Edit Location &amp; Connectivity Showcase</div>
+        <button type="button" class="admin-modal-close" onclick="closeAdminModal('modalLocationCopy')">&times;</button>
+      </div>
+      <form method="POST" action="{{ route('admin.sanctuary.location') }}" enctype="multipart/form-data">
+        @csrf
+        <div class="form-group">
+          <label class="form-label">Eyebrow</label>
+          <input type="text" name="eyebrow" class="form-control" value="{{ old('eyebrow', $locationSection?->eyebrow ?? 'SUDIRMAN GOLDEN TRIANGLE') }}">
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Title</label>
+            <input type="text" name="title" class="form-control" value="{{ old('title', $locationSection?->title ?? 'The Epicenter of') }}" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Italic Highlight</label>
+            <input type="text" name="italic_part" class="form-control" value="{{ old('italic_part', $locationSection?->italic_part ?? 'Sudirman CBD') }}">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea name="subtitle" class="form-control">{{ old('subtitle', $locationSection?->subtitle) }}</textarea>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Aerial Visual Image Path</label>
+            <input type="text" name="image_path" class="form-control" value="{{ old('image_path', $locationSection?->image_path ?? '/assets/images/location-aerial.jpg') }}">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Upload Replacement Image</label>
+            <input type="file" name="image_file" class="form-control" accept="image/*">
+          </div>
+        </div>
+        <div class="admin-modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeAdminModal('modalLocationCopy')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Location Showcase</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <!-- MODALS: Header Copy -->

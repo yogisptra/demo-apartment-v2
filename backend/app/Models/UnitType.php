@@ -28,12 +28,14 @@ class UnitType extends Model
         'description',
         'specs',
         'order',
+        'is_featured',
         'is_active',
     ];
 
     protected $casts = [
         'price_num' => 'float',
         'specs' => 'array',
+        'is_featured' => 'boolean',
         'is_active' => 'boolean',
     ];
 

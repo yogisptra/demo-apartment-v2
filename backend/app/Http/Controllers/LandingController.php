@@ -34,6 +34,10 @@ class LandingController extends Controller
                 'id' => $slide->id,
                 'index' => $slide->index_label,
                 'label' => $slide->title,
+                'kicker' => $slide->kicker,
+                'description' => $slide->description,
+                'ctaLabel' => $slide->cta_label,
+                'ctaTarget' => $slide->cta_target,
                 'image' => $slide->image_path,
                 'position' => $slide->object_position ?: 'center center',
             ])
@@ -81,6 +85,7 @@ class LandingController extends Controller
                 'size' => $unit->size,
                 'facing' => $unit->facing,
                 'status' => $unit->status,
+                'isFeatured' => (bool) $unit->is_featured,
                 'image' => $unit->cover_image,
             ];
 
@@ -231,11 +236,25 @@ class LandingController extends Controller
     /**
      * Serve the React SPA wrapped in Laravel Blade with injected SEO & initial CMS JSON.
      */
-    public function index()
+    public function index(?string $slug = null)
     {
         $payload = $this->buildLandingPayload();
         $seo = $payload['seo'];
         $settings = $payload['settings'];
+
+        if ($slug) {
+            $unit = UnitType::where('slug', $slug)->where('is_active', true)->first();
+            if ($unit) {
+                $unitTitle = "{$unit->title} ({$unit->size}) — {$settings['brandName']}";
+                $unitDesc = $unit->description ?: "{$unit->title} · {$unit->starting_price} · {$unit->zone_label}";
+                $seo['title'] = $unitTitle;
+                $seo['ogTitle'] = $unitTitle;
+                $seo['description'] = $unitDesc;
+                $seo['ogDescription'] = $unitDesc;
+                $seo['ogImage'] = $unit->cover_image ?: $seo['ogImage'];
+                $seo['canonicalUrl'] = rtrim($seo['canonicalUrl'] ?: url('/'), '/') . '/residences/' . $unit->slug;
+            }
+        }
 
         $spaCss = [];
         $spaJs = [];
@@ -371,10 +390,10 @@ class LandingController extends Controller
         foreach ($units as $unit) {
             $unitUpdated = $unit->updated_at ? $unit->updated_at->toAtomString() : $nowIso;
             $xml .= "  <url>\n";
-            $xml .= "    <loc>" . e($canonical . '/#unit-' . $unit->slug) . "</loc>\n";
+            $xml .= "    <loc>" . e($canonical . '/residences/' . $unit->slug) . "</loc>\n";
             $xml .= "    <lastmod>{$unitUpdated}</lastmod>\n";
             $xml .= "    <changefreq>weekly</changefreq>\n";
-            $xml .= "    <priority>0.7</priority>\n";
+            $xml .= "    <priority>0.8</priority>\n";
             $xml .= "  </url>\n";
         }
 

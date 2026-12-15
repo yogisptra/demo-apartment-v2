@@ -4,8 +4,9 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\LandingController;
 use Illuminate\Support\Facades\Route;
 
-// Public Landing & SEO Technical Endpoints
+// Public Landing, Unit Detail Pages & SEO Technical Endpoints
 Route::get('/', [LandingController::class, 'index'])->name('landing');
+Route::get('/residences/{slug}', [LandingController::class, 'index'])->name('residence.detail');
 Route::get('/sitemap.xml', [LandingController::class, 'sitemap'])->name('sitemap');
 Route::get('/robots.txt', [LandingController::class, 'robots'])->name('robots');
 
@@ -37,15 +38,17 @@ Route::prefix('admin')->group(function () {
         Route::post('/units', [AdminController::class, 'storeUnit'])->name('admin.units.store');
         Route::get('/units/{id}/edit', [AdminController::class, 'editUnit'])->name('admin.units.edit');
         Route::put('/units/{id}', [AdminController::class, 'updateUnit'])->name('admin.units.update');
+        Route::post('/units/{id}/toggle-featured', [AdminController::class, 'toggleUnitFeatured'])->name('admin.units.toggle-featured');
         Route::delete('/units/{id}', [AdminController::class, 'destroyUnit'])->name('admin.units.destroy');
         Route::post('/units/{id}/photos', [AdminController::class, 'storeUnitPhoto'])->name('admin.units.photos.store');
         Route::delete('/unit-photos/{photoId}', [AdminController::class, 'destroyUnitPhoto'])->name('admin.units.photos.destroy');
         Route::post('/units/{id}/floorplans', [AdminController::class, 'storeFloorPlan'])->name('admin.units.floorplans.store');
         Route::delete('/floorplans/{fpId}', [AdminController::class, 'destroyFloorPlan'])->name('admin.units.floorplans.destroy');
 
-        // Sanctuary Facilities & Transit Accessibility
+        // Sanctuary Facilities & Location / Transit Accessibility
         Route::get('/sanctuary', [AdminController::class, 'sanctuary'])->name('admin.sanctuary');
         Route::post('/sanctuary/copy', [AdminController::class, 'updateSanctuaryCopy'])->name('admin.sanctuary.copy');
+        Route::post('/sanctuary/location', [AdminController::class, 'updateLocationSection'])->name('admin.sanctuary.location');
         Route::post('/sanctuary/facilities', [AdminController::class, 'storeFacility'])->name('admin.sanctuary.facilities.store');
         Route::put('/sanctuary/facilities/{id}', [AdminController::class, 'updateFacility'])->name('admin.sanctuary.facilities.update');
         Route::delete('/sanctuary/facilities/{id}', [AdminController::class, 'destroyFacility'])->name('admin.sanctuary.facilities.destroy');

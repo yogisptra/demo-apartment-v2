@@ -3,12 +3,16 @@ import { Menu, X } from 'lucide-react';
 import { useCms } from '../context/CmsContext';
 import { BOOK_CHAPTERS } from './BookPageRail';
 
-export default function Navbar({ activeIdx = 0, onNavigate }) {
+export default function Navbar({ activeIdx = 0, scrollProgress, isScrolled, onNavigate }) {
   const { settings } = useCms();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const brandName = settings.brandName || 'TWO SUDIRMAN';
-  const progressPct = ((activeIdx + 1) / BOOK_CHAPTERS.length) * 100;
+  const progressPct =
+    typeof scrollProgress === 'number'
+      ? scrollProgress
+      : ((activeIdx + 1) / BOOK_CHAPTERS.length) * 100;
+  const scrolled = typeof isScrolled === 'boolean' ? isScrolled : activeIdx > 0;
   const isLightPage = activeIdx === 2 || activeIdx === 3 || activeIdx === 5;
 
   const bubbles = [
@@ -40,7 +44,7 @@ export default function Navbar({ activeIdx = 0, onNavigate }) {
   };
 
   return (
-    <header className={`patek-bubble-header ${isLightPage ? 'is-on-light' : ''} ${activeIdx > 0 ? 'is-scrolled' : ''}`}>
+    <header className={`patek-bubble-header ${isLightPage ? 'is-on-light' : ''} ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="colossus-container patek-header-inner">
         <a href="#page-1" onClick={(e) => handleLinkClick(e, '#page-1')} className="patek-wordmark">
           {brandName}

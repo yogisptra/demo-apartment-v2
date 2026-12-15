@@ -8,8 +8,8 @@
   <div class="card">
     <div class="card-header">
       <div>
-        <div class="card-title">Hero Building Carousel Slides ({{ $slides->count() }})</div>
-        <div class="card-sub">Daftar foto showcase gedung Two Sudirman yang berputar di Hero section</div>
+        <div class="card-title">Hero Vertical Scroll Slides ({{ $slides->count() }})</div>
+        <div class="card-sub">Daftar foto &amp; teks showcase vertikal tepi-ke-tepi (gaya Patek scroll parallax) pada Hero section</div>
       </div>
       <div class="toolbar-actions">
         <button type="button" class="btn btn-primary btn-sm" onclick="openAdminModal('modalAddSlide')">+ Add Slide</button>
@@ -141,6 +141,26 @@
           </div>
           <div class="grid-2">
             <div class="form-group">
+              <label class="form-label">Kicker / Eyebrow Slide</label>
+              <input type="text" name="kicker" class="form-control" value="{{ $slide->kicker }}" placeholder="ELEVATED SKYLINE LIVING">
+            </div>
+            <div class="form-group">
+              <label class="form-label">CTA Button Label</label>
+              <input type="text" name="cta_label" class="form-control" value="{{ $slide->cta_label }}" placeholder="EXPLORE RESIDENCES">
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">CTA Target Anchor / URL</label>
+              <input type="text" name="cta_target" class="form-control" value="{{ $slide->cta_target }}" placeholder="#page-3">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Slide Description</label>
+              <input type="text" name="description" class="form-control" value="{{ $slide->description }}" placeholder="Deskripsi singkat slide...">
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
               <label class="form-label">Image Path</label>
               <input type="text" name="image_path" class="form-control" value="{{ $slide->image_path }}">
             </div>
@@ -186,6 +206,26 @@
         <div class="form-group">
           <label class="form-label">Slide Title</label>
           <input type="text" name="title" class="form-control" placeholder="Evening Sky Deck" required>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Kicker / Eyebrow</label>
+            <input type="text" name="kicker" class="form-control" placeholder="ELEVATED SKYLINE LIVING">
+          </div>
+          <div class="form-group">
+            <label class="form-label">CTA Button Label</label>
+            <input type="text" name="cta_label" class="form-control" placeholder="EXPLORE RESIDENCES">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">CTA Target</label>
+            <input type="text" name="cta_target" class="form-control" placeholder="#page-3">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Slide Description</label>
+            <input type="text" name="description" class="form-control" placeholder="Deskripsi singkat slide...">
+          </div>
         </div>
         <div class="grid-2">
           <div class="form-group">

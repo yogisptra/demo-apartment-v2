@@ -29,11 +29,15 @@ class ColossusDemoSeeder extends Seeder
             ]
         );
 
-        // 2. Hero 3-Slide Building Showcase
+        // 2. Hero 3-Slide Vertical Building Showcase
         $heroSlides = [
             [
                 'index_label' => '01',
                 'title' => 'Sudirman CBD Sanctuary',
+                'kicker' => 'PRIVATE RESIDENCES · SUDIRMAN CBD',
+                'description' => 'An architectural sanctuary crafted with Japanese precision and timeless tropical serenity.',
+                'cta_label' => 'EXPLORE RESIDENCES',
+                'cta_target' => '#page-3',
                 'image_path' => '/assets/images/hero-bg-real.webp',
                 'object_position' => 'center center',
                 'order' => 1,
@@ -42,16 +46,24 @@ class ColossusDemoSeeder extends Seeder
             [
                 'index_label' => '02',
                 'title' => 'Twilight Sky Residences',
-                'image_path' => '/assets/images/penthouse-real.webp',
-                'object_position' => 'center 25%',
+                'kicker' => 'ELEVATED SKYLINE LIVING',
+                'description' => "Expansive private residences overlooking Jakarta's Golden Triangle from dusk until dawn.",
+                'cta_label' => 'DISCOVER LOCATION',
+                'cta_target' => '#page-2',
+                'image_path' => '/assets/images/cta-bg-real.webp',
+                'object_position' => 'center center',
                 'order' => 2,
                 'is_active' => true,
             ],
             [
                 'index_label' => '03',
-                'title' => '3.3 Ha Botanical Twin Towers',
-                'image_path' => '/assets/images/hero/tower-exterior-main.jpg',
-                'object_position' => 'center 28%',
+                'title' => '3.3 Ha Botanical Sanctuary',
+                'kicker' => '3.3 HA URBAN SANCTUARY',
+                'description' => 'Botanical podium gardens, 50-meter horizon pool, and dual iconic towers at Kav. 2.',
+                'cta_label' => 'EXPLORE FACILITIES',
+                'cta_target' => '#page-4',
+                'image_path' => '/assets/images/outdoor-real.webp',
+                'object_position' => 'center center',
                 'order' => 3,
                 'is_active' => true,
             ],
@@ -72,13 +84,22 @@ class ColossusDemoSeeder extends Seeder
                 'order' => 1,
             ],
             [
+                'section_key' => 'location',
+                'eyebrow' => 'SUDIRMAN GOLDEN TRIANGLE',
+                'title' => 'The Epicenter of',
+                'italic_part' => 'Sudirman CBD',
+                'subtitle' => "Positioned directly at Kav. 2 with immediate walking access to Dukuh Atas multimodal transit (MRT, LRT, Airport Rail Link) and Jakarta's premier financial corridor.",
+                'image_path' => '/assets/images/location-aerial.jpg',
+                'order' => 2,
+            ],
+            [
                 'section_key' => 'portfolio',
                 'eyebrow' => 'THE CURRENT PORTFOLIO',
                 'title' => 'Featured',
-                'italic_part' => 'Residences',
+                'italic_part' => 'Room Types',
                 'subtitle' => 'Curated private residence portfolio at Two Sudirman Jakarta CBD.',
-                'cta_text' => 'VIEW THE FULL COLLECTION',
-                'order' => 2,
+                'cta_text' => 'VIEW ALL (6)',
+                'order' => 3,
             ],
             [
                 'section_key' => 'sanctuary',
@@ -149,6 +170,7 @@ class ColossusDemoSeeder extends Seeder
                     ['label' => 'Glass Facade', 'val' => 'Double Glazed Acoustic Low-E Glass'],
                 ],
                 'order' => 1,
+                'is_featured' => true,
                 'photos' => [
                     ['image_path' => '/assets/images/show-units/2br/2br_01.jpg', 'caption' => 'Grand Living Area & Balcony Horizon'],
                     ['image_path' => '/assets/images/show-units/2br/2br_02.jpg', 'caption' => 'Living & Dining Hall'],
@@ -189,6 +211,7 @@ class ColossusDemoSeeder extends Seeder
                     ['label' => 'Sanitary Ware', 'val' => 'TOTO Neorest Smart Toilet & Grohe Brassware'],
                 ],
                 'order' => 2,
+                'is_featured' => false,
                 'photos' => [
                     ['image_path' => '/assets/images/show-units/2br/2br_04.jpg', 'caption' => 'Master Suite Sanctuary'],
                     ['image_path' => '/assets/images/show-units/2br/2br_05.jpg', 'caption' => 'Master Bedroom Lounge'],
@@ -227,6 +250,7 @@ class ColossusDemoSeeder extends Seeder
                     ['label' => 'Air Conditioning', 'val' => 'Daikin VRV System with Fresh Air Filtration'],
                 ],
                 'order' => 3,
+                'is_featured' => true,
                 'photos' => [
                     ['image_path' => '/assets/images/show-units/3br/3br_01.jpg', 'caption' => 'Expansive Living Pavilion'],
                     ['image_path' => '/assets/images/show-units/3br/3br_02.jpg', 'caption' => 'Formal Dining Salon'],
@@ -264,6 +288,7 @@ class ColossusDemoSeeder extends Seeder
                     ['label' => 'Sanitary Ware', 'val' => 'TOTO Neorest Smart Toilets throughout'],
                 ],
                 'order' => 4,
+                'is_featured' => false,
                 'photos' => [
                     ['image_path' => '/assets/images/show-units/3br/3br_02.jpg', 'caption' => 'Formal Dining Salon'],
                     ['image_path' => '/assets/images/show-units/3br/3br_04.jpg', 'caption' => 'Master Suite Retreat'],
@@ -301,6 +326,7 @@ class ColossusDemoSeeder extends Seeder
                     ['label' => 'Smart Home', 'val' => 'Integrated Lighting & Climate Automation'],
                 ],
                 'order' => 5,
+                'is_featured' => true,
                 'photos' => [
                     ['image_path' => '/assets/images/show-units/4br/4br_01.jpg', 'caption' => 'Grand Double-Sized Living Room'],
                     ['image_path' => '/assets/images/show-units/4br/4br_02.jpg', 'caption' => '12-Seater Formal Banquet Dining'],
@@ -328,7 +354,7 @@ class ColossusDemoSeeder extends Seeder
                 'price_num' => 58.0,
                 'starting_price' => 'Rp 58.000.000.000',
                 'status' => 'Signature',
-                'cover_image' => '/assets/images/penthouse-real.webp',
+                'cover_image' => '/assets/images/lifestyle-real.webp',
                 'view_image' => '/assets/images/views/high-zone-north-thamrin.jpg',
                 'view_label' => 'Level 70 360-Degree Panoramic Horizon',
                 'description' => "Monumental double-volume sky mansion crowning Southeast Asia's highest residential tower with private plunge pool and 360° skyline panorama.",
@@ -339,6 +365,7 @@ class ColossusDemoSeeder extends Seeder
                     ['label' => 'Outdoor Sanctuary', 'val' => 'Private Plunge Pool & Sky Garden Terrace'],
                 ],
                 'order' => 6,
+                'is_featured' => true,
                 'photos' => [
                     ['image_path' => '/assets/images/penthouse-real.webp', 'caption' => 'Tower Crown & Penthouse Architectural Splendor'],
                     ['image_path' => '/assets/images/show-units/living-room-luxury-interior.jpg', 'caption' => 'Monumental Double-Volume Living Hall'],

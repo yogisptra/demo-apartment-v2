@@ -1,117 +1,100 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import { ChevronLeft, ChevronRight, ArrowUpRight, MapPin } from 'lucide-react';
+import React, { useRef } from 'react';
+import { ArrowUpRight, MapPin } from 'lucide-react';
 import { useCms } from '../context/CmsContext';
+import { useScrollParallaxItems, useInViewReveal } from '../utils/scrollParallax';
 
 export default function LocationChapter() {
-  const { locationSlides, transitMilestones } = useCms();
-  const slides = locationSlides && locationSlides.length ? locationSlides : [];
-  const [activeIdx, setActiveIdx] = useState(0);
+  const { settings, sections, transitMilestones } = useCms();
+  const locSec = sections?.location || {};
+  const sectionRef = useRef(null);
+  const imageRef = useRef(null);
+  const isInView = useInViewReveal(sectionRef, 0.14);
 
-  const next = useCallback(() => {
-    setActiveIdx((p) => (slides.length ? (p + 1) % slides.length : 0));
-  }, [slides.length]);
+  useScrollParallaxItems(
+    () => [
+      {
+        container: sectionRef.current,
+        media: imageRef.current,
+        mediaRange: 18,
+        scaleFrom: 1.12,
+        scaleTo: 1.02,
+      },
+    ],
+    []
+  );
 
-  const prev = useCallback(() => {
-    setActiveIdx((p) => (slides.length ? (p - 1 + slides.length) % slides.length : 0));
-  }, [slides.length]);
-
-  useEffect(() => {
-    if (slides.length <= 1) return;
-    const timer = setInterval(next, 4500);
-    return () => clearInterval(timer);
-  }, [slides.length, activeIdx, next]);
-
-  const current = slides[activeIdx] || {};
+  const address = settings?.officeAddress || 'Jl. Jend. Sudirman Kav. 2, Jakarta Pusat 10220, Indonesia';
+  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Two Sudirman ${address}`)}`;
+  const visualImage = locSec.image_path || '/assets/images/location-aerial.jpg';
 
   return (
     <section
-      className="book-page book-location-page"
+      ref={sectionRef}
+      className={`book-page book-location-showcase ${isInView ? 'is-in-view' : ''}`}
       id="page-2"
-      aria-label="Location Slideshow"
+      aria-label="Two Sudirman Location & Connectivity"
     >
-      {/* Full-Bleed Location Slideshow with Uniform Grading matching Page 1 */}
-      <div className="location-bg-slides">
-        {slides.map((s, idx) => (
-          <div
-            key={s.id || idx}
-            className={`hero-slide-layer ${activeIdx === idx ? 'is-active' : ''}`}
-            aria-hidden={activeIdx !== idx}
-          >
+      <div className="colossus-container location-showcase-grid">
+        {/* Left: Framed Aerial Sudirman Axis Visual with Scroll Parallax */}
+        <div className="location-visual-frame">
+          <div className="location-visual-mask">
             <img
-              src={s.image}
-              alt={s.title}
+              ref={imageRef}
+              src={visualImage}
+              alt="Two Sudirman Aerial Location at Sudirman Kav. 2"
               className="uniform-graded-media"
-              style={{ objectPosition: s.position || 'center center' }}
               loading="lazy"
             />
           </div>
-        ))}
-        <div className="uniform-editorial-scrim" />
-      </div>
+          <div className="location-visual-scrim" />
 
-      {/* Foreground Book Chapter Content */}
-      <div className="colossus-container location-chapter-inner">
-        <div className="location-chapter-top">
-          <p className="colossus-eyebrow colossus-eyebrow--light">GOLDEN TRIANGLE LOCATION</p>
-
-          <h2 className="location-chapter-heading">
-            The Epicenter of <em>Sudirman CBD</em>
-          </h2>
-          <p className="location-chapter-caption">
+          <div className="location-visual-badge">
             <MapPin size={14} strokeWidth={1.6} />
-            <span>{current.title}</span>
-            <span className="caption-divider">&bull;</span>
-            <span className="caption-sub">{current.subtitle}</span>
-          </p>
-        </div>
-
-        <div className="location-chapter-bottom">
-          {/* Interactive Location Slide Selector Tabs + Arrows */}
-          <div className="location-switcher-row">
-            <div className="hero-slide-indicators" role="tablist" aria-label="Location Slides">
-              {slides.map((s, idx) => (
-                <button
-                  key={s.id || idx}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeIdx === idx}
-                  className={`hero-indicator-btn ${activeIdx === idx ? 'is-active' : ''}`}
-                  onClick={() => setActiveIdx(idx)}
-                >
-                  <span className="indicator-num">{s.index || `0${idx + 1}`}</span>
-                  <span className="indicator-label">{s.title}</span>
-                  <span className="indicator-line">
-                    <span key={`loc-${activeIdx}-${idx}`} className="indicator-line-fill" />
-                  </span>
-                </button>
-              ))}
-            </div>
-
-            <div className="hero-slide-arrows">
-              <button type="button" onClick={prev} className="hero-arrow-circle" aria-label="Previous Location Slide">
-                <ChevronLeft size={16} strokeWidth={1.5} />
-              </button>
-              <button type="button" onClick={next} className="hero-arrow-circle" aria-label="Next Location Slide">
-                <ChevronRight size={16} strokeWidth={1.5} />
-              </button>
-            </div>
+            <span>{address}</span>
           </div>
 
-          {/* Transit Milestones Glass Strip */}
-          <div className="location-transit-glass">
-            {transitMilestones.map((m) => (
+          <a
+            href={mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="location-visual-map-cta"
+          >
+            <span>OPEN GOOGLE MAPS</span>
+            <ArrowUpRight size={14} strokeWidth={1.6} />
+          </a>
+        </div>
+
+        {/* Right: Editorial Heading & 2x2 Transit Connectivity Grid */}
+        <div className="location-editorial-col">
+          <div className="location-editorial-head">
+            <p className="colossus-eyebrow colossus-eyebrow--light">
+              {locSec.eyebrow || 'SUDIRMAN GOLDEN TRIANGLE'}
+            </p>
+            <h2 className="location-showcase-heading">
+              {locSec.title || 'The Epicenter of'}{' '}
+              <em>{locSec.italic_part || 'Sudirman CBD'}</em>
+            </h2>
+            <p className="location-showcase-copy">
+              {locSec.subtitle ||
+                "Positioned directly at Kav. 2 with immediate walking access to Dukuh Atas multimodal transit (MRT, LRT, Airport Rail Link) and Jakarta's premier financial corridor."}
+            </p>
+          </div>
+
+          <div className="location-transit-grid">
+            {transitMilestones.map((m, idx) => (
               <a
                 key={m.label}
                 href={m.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="location-transit-cell"
+                className="location-transit-card"
+                style={{ transitionDelay: `${idx * 75}ms` }}
               >
-                <span className="transit-mins">{m.mins}</span>
-                <span className="transit-place">
-                  {m.label}
-                  <ArrowUpRight size={13} strokeWidth={1.5} />
-                </span>
+                <div className="location-transit-top">
+                  <span className="transit-mins">{m.mins}</span>
+                  <ArrowUpRight size={15} strokeWidth={1.5} className="transit-arrow" />
+                </div>
+                <span className="transit-place">{m.label}</span>
               </a>
             ))}
           </div>

@@ -9,6 +9,10 @@ class HeroSlide extends Model
     protected $fillable = [
         'index_label',
         'title',
+        'kicker',
+        'description',
+        'cta_label',
+        'cta_target',
         'image_path',
         'object_position',
         'order',

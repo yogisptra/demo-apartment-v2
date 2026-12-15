@@ -4,8 +4,9 @@
 @section('page_title', 'Edit Residence: ' . $unit->code)
 
 @section('content')
-  <div style="margin-bottom:18px;">
+  <div style="margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
     <a href="{{ route('admin.units') }}" class="btn btn-outline btn-sm">&larr; Back to Curated Residences</a>
+    <a href="/residences/{{ $unit->slug }}" target="_blank" class="btn btn-outline btn-sm">Open Public Detail Page (/residences/{{ $unit->slug }}) &nearr;</a>
   </div>
 
   <!-- Unit Core Details -->
@@ -129,7 +130,7 @@
       </div>
 
       <div class="form-group">
-        <label class="form-label">Architectural Specifications (Modal Specs)</label>
+        <label class="form-label">Architectural Specifications (Detail Page Specs)</label>
         <div id="specsContainer">
           @foreach(($unit->specs ?? []) as $sp)
             <div class="grid-2" style="margin-bottom:8px;">
@@ -144,11 +145,17 @@
         </div>
       </div>
 
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:16px;">
-        <label class="checkbox-row">
-          <input type="checkbox" name="is_active" value="1" {{ $unit->is_active ? 'checked' : '' }}>
-          Tampilkan Unit ini di Landing Page
-        </label>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:16px;">
+        <div style="display:flex;gap:18px;flex-wrap:wrap;">
+          <label class="checkbox-row">
+            <input type="checkbox" name="is_active" value="1" {{ $unit->is_active ? 'checked' : '' }}>
+            Tampilkan Unit ini di Landing Page
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" name="is_featured" value="1" {{ $unit->is_featured ? 'checked' : '' }}>
+            Tampilkan di 4 Featured Utama (Grid 2&times;2)
+          </label>
+        </div>
         <button type="submit" class="btn btn-primary">Save Unit Changes</button>
       </div>
     </form>
