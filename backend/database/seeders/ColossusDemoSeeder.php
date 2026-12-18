@@ -428,23 +428,34 @@ class ColossusDemoSeeder extends Seeder
                 'image_path' => '/assets/images/clean/gym-wellness-clean.jpg',
                 'gallery' => [
                     ['src' => '/assets/images/clean/gym-wellness-clean.jpg', 'label' => 'Technogym Panoramic Fitness Suite'],
-                    ['src' => '/assets/images/facilities/private-dining.jpg', 'label' => '3.3 Ha Forest Jogging Track'],
-                    ['src' => '/assets/images/outdoor-real.webp', 'label' => 'Botanical Podium Park & Sports Court'],
+                    ['src' => '/assets/images/outdoor-real.webp', 'label' => '3.3 Ha Botanical Park & Sports Court'],
                 ],
                 'order' => 2,
             ],
             [
                 'slug' => 'lifestyle',
                 'count_label' => 'LEVEL 42 SKY CLUB',
-                'title' => 'Sky Lounge & Private Dining',
-                'description' => 'Sculptural residents club lounge, private dining salons, and executive boardroom suites.',
+                'title' => 'Sky Lounge & Boardroom',
+                'description' => 'Sculptural residents club lounge, private reception salons, and executive boardroom suites.',
                 'image_path' => '/assets/images/lifestyle-real.webp',
                 'gallery' => [
                     ['src' => '/assets/images/lifestyle-real.webp', 'label' => 'Sky Lounge Salon Level 42'],
                     ['src' => '/assets/images/facilities/sky-terrace-level42.jpg', 'label' => 'Executive Boardroom & Private Lounge'],
-                    ['src' => '/assets/images/show-units/4br/4br_01.jpg', 'label' => 'Grand Private Entertaining Salon'],
                 ],
                 'order' => 3,
+            ],
+            [
+                'slug' => 'private-salons',
+                'count_label' => 'BESPOKE ENTERTAINING · LV. 42',
+                'title' => 'Wine Cellar, Cigar Lounge & Dining',
+                'description' => 'Private temperature-controlled wine cellar, cognac & cigar salon, and bespoke 12-seater skyline dining room.',
+                'image_path' => '/assets/images/clean/wine-cellar-clean.jpg',
+                'gallery' => [
+                    ['src' => '/assets/images/clean/wine-cellar-clean.jpg', 'label' => 'Private Wine Cellar & Tasting Lounge'],
+                    ['src' => '/assets/images/clean/cigar-lounge-clean.jpg', 'label' => 'Cigar Lounge & Whisky Salon'],
+                    ['src' => '/assets/images/clean/private-dining-clean.jpg', 'label' => 'Private Dining Room · Level 42'],
+                ],
+                'order' => 4,
             ],
         ];
         foreach ($facilities as $f) {

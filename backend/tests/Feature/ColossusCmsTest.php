@@ -49,7 +49,7 @@ class ColossusCmsTest extends TestCase
             ])
             ->assertJsonCount(3, 'heroSlides')
             ->assertJsonCount(6, 'curatedListings')
-            ->assertJsonCount(3, 'sanctuaryCards')
+            ->assertJsonCount(4, 'sanctuaryCards')
             ->assertJsonCount(4, 'transitMilestones')
             ->assertJsonCount(4, 'advisoryPillars')
             ->assertJsonCount(3, 'developerPartners')

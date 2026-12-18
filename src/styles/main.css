@@ -2012,6 +2012,9 @@ button {
   .fp-gallery-viewport img {
     height: 250px;
   }
+}
+
+@media (max-width: 860px) {
   .mobile-sticky-bar {
     position: fixed;
     bottom: 0;
@@ -2372,32 +2375,46 @@ html {
   font-size: 10.5px;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.78);
-  margin-bottom: 12px;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+  margin-bottom: 14px;
 }
 
 .patek-cover-title {
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 5.4vw, 4.4rem);
-  font-weight: 400;
-  letter-spacing: 0.12em;
-  color: #ffffff;
+  font-size: clamp(2.8rem, 6.2vw, 5rem);
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  color: #f3d59b;
   line-height: 1.04;
   margin-bottom: 12px;
 }
 
+.patek-cover-brand {
+  display: inline-block;
+  color: #f3d59b;
+  background: linear-gradient(180deg, #fff5dc 0%, #f1d392 48%, #c69648 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.85))
+    drop-shadow(0 0 28px rgba(235, 195, 125, 0.52));
+}
+
 .patek-cover-subtitle {
   display: block;
-  margin-top: 12px;
+  margin-top: 14px;
   font-size: clamp(1.15rem, 2.4vw, 1.75rem);
   letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(255, 255, 255, 0.96);
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.72);
   font-weight: 400;
 }
 
 .patek-cover-subtitle em {
   font-style: italic;
-  color: #e5c388;
+  color: #f3d59b;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.75), 0 0 22px rgba(229, 195, 136, 0.38);
 }
 
 .patek-hero-bubbles {
@@ -2766,37 +2783,50 @@ html {
   color: var(--ink-muted, #5c584f);
 }
 
+.facility-toolbar-bottom-wrap {
+  margin-top: clamp(20px, 2.8vh, 30px);
+}
+
 .facility-modern-toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
   padding: 10px 14px;
   border-radius: 999px;
   background: #ffffff;
   border: 1px solid var(--border);
-  box-shadow: 0 6px 24px rgba(17, 17, 17, 0.04);
-  margin-bottom: 24px;
-  flex-wrap: wrap;
+  box-shadow: 0 8px 28px rgba(17, 17, 17, 0.05);
+  margin-bottom: 0;
+  flex-wrap: nowrap;
 }
 
 .facility-bar-pills {
   display: flex;
   align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
+  gap: 4px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-width: 0;
+}
+
+.facility-bar-pills::-webkit-scrollbar {
+  display: none;
 }
 
 .facility-bar-pill {
-  padding: 8px 15px;
+  padding: 8px 13px;
   border-radius: 999px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--ink-muted, #5c584f);
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: all 0.2s ease;
 }
 
@@ -2814,32 +2844,26 @@ html {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
 }
 
-/* Smooth Endless Moving Horizontal Viewport */
+/* Smooth Endless Moving Full-Bleed Horizontal Viewport */
 .facility-marquee-viewport {
   width: 100%;
-  max-width: 1320px;
+  max-width: 100%;
   margin: 0 auto;
   overflow: hidden;
-  padding: 6px 0 12px;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
-}
-
-@media (min-width: 1025px) {
-  .facility-marquee-viewport {
-    padding-left: 36px;
-    padding-right: 78px;
-  }
+  padding: 8px 0 14px;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 2.5%, black 97.5%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 2.5%, black 97.5%, transparent 100%);
 }
 
 .facility-marquee-track {
   display: flex;
-  gap: 22px;
+  gap: 20px;
   overflow-x: auto;
   scrollbar-width: none;
-  padding: 0 36px;
+  padding: 0 24px;
   cursor: grab;
   user-select: none;
   touch-action: pan-y;
@@ -2855,15 +2879,15 @@ html {
 
 .facility-modern-card {
   position: relative;
-  flex: 0 0 clamp(300px, 31vw, 430px);
-  height: 300px;
+  flex: 0 0 clamp(380px, 46vw, 640px);
+  height: clamp(320px, 46vh, 430px);
   border-radius: 18px;
   overflow: hidden;
   border: 1px solid rgba(197, 168, 128, 0.24);
   padding: 0;
   text-align: left;
   background: #0d1016;
-  box-shadow: 0 16px 38px rgba(10, 12, 16, 0.12);
+  box-shadow: 0 18px 42px rgba(10, 12, 16, 0.14);
   transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.42s ease, border-color 0.35s ease;
 }
 
@@ -3099,14 +3123,14 @@ html {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: center;
-  gap: 10px;
-  padding: 18px 22px;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 24px 26px;
   border-radius: 16px;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.02) 100%);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.025) 100%);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
   transition: border-color 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
 }
@@ -3133,9 +3157,17 @@ html {
   opacity: 1;
 }
 
+.dev-bento-logo-wrap {
+  width: 100%;
+  min-height: 62px;
+  display: flex;
+  align-items: center;
+}
+
 .dev-bento-logo-wrap img {
-  height: 34px;
-  max-width: 175px;
+  height: clamp(48px, 6.2vh, 64px);
+  max-width: 100%;
+  width: auto;
   object-fit: contain;
 }
 
@@ -3424,6 +3456,9 @@ html {
   .book-spine-rail {
     display: none;
   }
+  .consultants-bento-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
   .page6-book-btn,
   .page6-wa-btn {
     white-space: nowrap;
@@ -3495,8 +3530,8 @@ html {
     align-items: flex-start;
   }
   .facility-modern-card {
-    flex: 0 0 82vw;
-    height: 250px;
+    flex: 0 0 86vw;
+    height: 330px;
   }
   .facility-marquee-viewport {
     -webkit-mask-image: none;
@@ -3810,11 +3845,11 @@ html {
   }
   .facility-modern-toolbar {
     flex-wrap: nowrap;
-    padding: 7px 12px;
-    margin-bottom: clamp(12px, 1.8vh, 22px);
+    padding: 8px 14px;
+    margin-bottom: 0;
   }
   .facility-bar-pill {
-    padding: 6px 10px;
+    padding: 7px 11px;
     font-size: 9.5px;
     letter-spacing: 0.1em;
     white-space: nowrap;
@@ -4653,15 +4688,7 @@ html {
 }
 
 .facility-modern-card {
-  height: clamp(210px, 31vh, 300px);
-}
-
-.facility-metrics-bar {
-  margin-top: clamp(18px, 2.4vh, 28px);
-}
-
-.facility-metric-pill {
-  padding: clamp(11px, 1.5vh, 17px) 18px;
+  height: clamp(320px, 46vh, 430px);
 }
 
 #page-5.colossus-advisory-section {
@@ -4692,16 +4719,16 @@ html {
 }
 
 #page-5 .team-section-group + .team-section-group {
-  margin-top: clamp(10px, 1.4vh, 18px) !important;
+  margin-top: clamp(16px, 2.2vh, 24px) !important;
 }
 
 .dev-bento-pill {
-  padding: clamp(10px, 1.35vh, 16px) 18px;
-  gap: 8px;
+  padding: clamp(18px, 2.2vh, 24px) 24px;
+  gap: 12px;
 }
 
 .dev-bento-logo-wrap img {
-  height: clamp(24px, 3.2vh, 32px);
+  height: clamp(48px, 6.2vh, 64px);
 }
 
 .consultant-bento-tile {
@@ -4870,14 +4897,14 @@ html {
 .page6-footer-logos {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 14px;
 }
 
 .page6-footer-logos img {
-  height: 16px;
+  height: 26px;
   width: auto;
   object-fit: contain;
-  opacity: 0.85;
+  opacity: 0.92;
 }
 
 @media (max-width: 1160px) {
@@ -5002,10 +5029,21 @@ html {
     min-height: 520px;
   }
   .patek-slide-container {
+    padding-left: 20px;
+    padding-right: 46px;
     padding-bottom: 64px;
   }
+  .patek-slide-container--center {
+    padding-left: 38px;
+    padding-right: 44px;
+    padding-bottom: 92px;
+  }
+  .patek-cover-title {
+    font-size: clamp(2.15rem, 8.2vw, 3.4rem);
+    letter-spacing: 0.08em;
+  }
   .patek-vertical-pagination {
-    right: 10px;
+    right: 8px;
     padding: 9px 5px;
     gap: 8px;
   }
@@ -5033,7 +5071,19 @@ html {
     gap: 28px;
   }
   .location-visual-frame {
-    min-height: 280px;
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+  .location-visual-badge {
+    left: 14px;
+    right: 14px;
+    bottom: 58px;
+    font-size: 11.5px;
+  }
+  .location-visual-map-cta {
+    left: 14px;
+    bottom: 14px;
   }
   .location-transit-grid {
     grid-template-columns: 1fr;
@@ -5091,21 +5141,41 @@ html {
     overflow-y: visible;
     padding: 0;
   }
+  .facility-marquee-track {
+    padding: 0 20px;
+    gap: 14px;
+  }
+  .facility-modern-card {
+    flex: 0 0 84vw;
+    height: 320px;
+  }
+  .facility-toolbar-bottom-wrap {
+    margin-top: 18px;
+  }
   .facility-modern-toolbar {
+    flex-wrap: nowrap;
+    overflow: hidden;
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .facility-bar-pills {
+    flex: 1;
+    min-width: 0;
     flex-wrap: nowrap;
     overflow-x: auto;
     scrollbar-width: none;
-    padding: 8px 12px;
-    gap: 10px;
   }
-  .facility-modern-toolbar::-webkit-scrollbar {
+  .facility-bar-pills::-webkit-scrollbar {
     display: none;
-  }
-  .facility-bar-pills {
-    flex-wrap: nowrap;
   }
   .facility-bar-pill {
     white-space: nowrap;
+  }
+  .dev-bento-logo-wrap img {
+    height: 46px;
+  }
+  .consultants-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .page6-spread-grid {
     grid-template-columns: 1fr;
@@ -5119,18 +5189,30 @@ html {
     margin-top: 24px;
     padding: 20px 0 76px;
   }
-  .page6-footer-inner,
+  .page6-footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .page6-footer-copy,
   .page6-footer-nav {
+    white-space: normal;
     flex-wrap: wrap;
   }
   .page6-footer-logos {
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 12px;
   }
   .page6-footer-right {
     width: 100%;
     flex-wrap: wrap;
     justify-content: space-between;
+  }
+}
+
+@media (max-width: 520px) {
+  .consultants-bento-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -5547,6 +5629,12 @@ html {
   }
   .unit-detail-page {
     padding-top: 66px;
+  }
+  .unit-gallery-stage {
+    aspect-ratio: 4 / 3;
+  }
+  .unit-detail-page .page6-backcover-footer {
+    padding-bottom: 78px;
   }
   .unit-spec-row {
     flex-direction: column;

@@ -218,7 +218,7 @@ export default function Hero({ onNavigate }) {
                       <span>{heroSec.eyebrow || 'SUDIRMAN KAV. 2 · JAKARTA CBD'}</span>
                     </p>
                     <h1 className="patek-cover-title">
-                      TWO SUDIRMAN
+                      <span className="patek-cover-brand">TWO SUDIRMAN</span>
                       <span className="patek-cover-subtitle">
                         {heroSec.title || 'Life at the'} <em>{heroSec.italic_part || 'Highest'}</em>{' '}
                         {heroSec.subtitle || 'Level'}

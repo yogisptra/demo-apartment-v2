@@ -3,12 +3,6 @@ import { ChevronLeft, ChevronRight, X, Maximize2 } from 'lucide-react';
 import { useCms } from '../context/CmsContext';
 import { useInViewReveal } from '../utils/scrollParallax';
 
-const FACILITY_METRICS = [
-  { metric: '50m', title: 'Olympic Horizon Pool', sub: 'Sky podium cantilevered lap deck' },
-  { metric: '3.3 Ha', title: 'Botanical Track & Park', sub: 'Lush urban forest & sports courts' },
-  { metric: 'Lv. 42', title: 'Residents Sky Club', sub: 'Private dining, salon & panoramic gym' },
-];
-
 export default function Amenities() {
   const { sections, facilityBarSlides } = useCms();
   const sanctuarySec = sections?.sanctuary || {};
@@ -27,8 +21,10 @@ export default function Amenities() {
     { key: 'ALL', label: 'ALL FACILITIES' },
     { key: 'POOL', label: '50M HORIZON POOL' },
     { key: 'FITNESS', label: 'TECHNOGYM WELLNESS' },
-    { key: 'JOGGING', label: 'JOGGING TRACK & PARK' },
+    { key: 'JOGGING', label: '3.3 HA PARK & TRACK' },
     { key: 'LOUNGE', label: 'SKY LOUNGE LV. 42' },
+    { key: 'WINE', label: 'WINE CELLAR' },
+    { key: 'CIGAR', label: 'CIGAR LOUNGE' },
     { key: 'DINING', label: 'PRIVATE DINING' },
   ];
 
@@ -37,7 +33,10 @@ export default function Amenities() {
     const txt = `${slide.label} ${slide.cardTitle} ${slide.category}`.toUpperCase();
     if (key === 'FITNESS') return txt.includes('GYM') || txt.includes('FITNESS') || txt.includes('WELLNESS');
     if (key === 'JOGGING') return txt.includes('JOGGING') || txt.includes('PARK') || txt.includes('SANCTUARY');
+    if (key === 'WINE') return txt.includes('WINE') || txt.includes('CELLAR');
+    if (key === 'CIGAR') return txt.includes('CIGAR') || txt.includes('WHISKY');
     if (key === 'DINING') return txt.includes('DINING') || txt.includes('BOARDROOM') || txt.includes('SALON');
+    if (key === 'LOUNGE') return txt.includes('SKY LOUNGE') || txt.includes('BOARDROOM') || txt.includes('SKY TERRACE');
     return txt.includes(key);
   };
 
@@ -113,7 +112,7 @@ export default function Amenities() {
     const track = barTrackRef.current;
     if (!track) return;
     const card = track.querySelector('.facility-modern-card');
-    const step = card ? card.offsetWidth + 22 : 440;
+    const step = card ? card.offsetWidth + 22 : 520;
     const halfWidth = track.scrollWidth / 2;
 
     if (dir < 0 && track.scrollLeft <= step && halfWidth > 0) {
@@ -149,8 +148,55 @@ export default function Amenities() {
               "Elevated private club lounges, 50-meter horizon lap pools, Technogym wellness suites, and 3.3 hectares of botanical jogging trails in Jakarta's Golden Triangle."}
           </p>
         </div>
+      </div>
 
-        {/* Clean Interactive Filter Toolbar + Slide Arrows (No Pause/Play button) */}
+      {/* Seamless Full-Width Auto-Gliding & Draggable Horizontal Facility Slider */}
+      <div
+        className="facility-marquee-viewport book-foreground-layer"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => {
+          setIsPaused(false);
+          handlePointerEnd();
+        }}
+      >
+        <div
+          ref={barTrackRef}
+          className={`facility-marquee-track ${isDragging ? 'is-dragging' : ''}`}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerEnd}
+          onPointerCancel={handlePointerEnd}
+        >
+          {loopedSlides.map((item, idx) => {
+            const realIdx = idx % slidesToShow.length;
+            const numLabel = realIdx + 1 < 10 ? `0${realIdx + 1}` : `${realIdx + 1}`;
+            return (
+              <button
+                key={`${item.src}-${idx}`}
+                type="button"
+                className="facility-modern-card"
+                onClick={() => {
+                  if (!dragRef.current.moved) setLightboxIdx(realIdx);
+                }}
+              >
+                <img src={item.src} alt={item.label} className="uniform-graded-media" loading="lazy" draggable="false" />
+                <div className="facility-modern-scrim" />
+                <span className="facility-card-index">{numLabel}</span>
+                <div className="facility-modern-meta">
+                  <span className="facility-slide-cat">{item.category}</span>
+                  <h3>{item.label}</h3>
+                  <span className="facility-slide-zoom">
+                    <Maximize2 size={12} strokeWidth={1.6} /> EXPAND GALLERY
+                  </span>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Facility Filter Pills & Slide Arrows positioned below the slider */}
+      <div className="colossus-container book-foreground-layer facility-toolbar-bottom-wrap">
         <div className="facility-modern-toolbar" role="tablist" aria-label="Facility Categories">
           <div className="facility-bar-pills">
             {facilityCategories.map((cat) => (
@@ -175,65 +221,6 @@ export default function Amenities() {
               <ChevronRight size={16} strokeWidth={1.5} />
             </button>
           </div>
-        </div>
-      </div>
-
-      {/* Seamless Auto-Gliding & Draggable Edge-to-Edge Horizontal Facility Slider */}
-      <div
-        className="facility-marquee-viewport book-foreground-layer"
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => {
-          setIsPaused(false);
-          handlePointerEnd();
-        }}
-      >
-        <div
-          ref={barTrackRef}
-          className={`facility-marquee-track ${isDragging ? 'is-dragging' : ''}`}
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerEnd}
-          onPointerCancel={handlePointerEnd}
-        >
-          {loopedSlides.map((item, idx) => {
-            const realIdx = idx % slidesToShow.length;
-            return (
-              <button
-                key={`${item.src}-${idx}`}
-                type="button"
-                className="facility-modern-card"
-                onClick={() => {
-                  if (!dragRef.current.moved) setLightboxIdx(realIdx);
-                }}
-              >
-                <img src={item.src} alt={item.label} className="uniform-graded-media" loading="lazy" draggable="false" />
-                <div className="facility-modern-scrim" />
-                <span className="facility-card-index">0{realIdx + 1}</span>
-                <div className="facility-modern-meta">
-                  <span className="facility-slide-cat">{item.category}</span>
-                  <h3>{item.label}</h3>
-                  <span className="facility-slide-zoom">
-                    <Maximize2 size={12} strokeWidth={1.6} /> EXPAND GALLERY
-                  </span>
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Modern Highlight Metrics Bar */}
-      <div className="colossus-container book-foreground-layer">
-        <div className="facility-metrics-bar">
-          {FACILITY_METRICS.map((m) => (
-            <div key={m.title} className="facility-metric-pill">
-              <span className="metric-num">{m.metric}</span>
-              <div>
-                <strong>{m.title}</strong>
-                <span>{m.sub}</span>
-              </div>
-            </div>
-          ))}
         </div>
       </div>
 
