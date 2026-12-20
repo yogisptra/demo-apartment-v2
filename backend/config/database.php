@@ -17,7 +17,7 @@ return [
     |
     */
 
-    'default' => env('CMS_DB_CONNECTION', 'sqlite'),
+    'default' => env('DB_CONNECTION', 'sqlite'),
 
     /*
     |--------------------------------------------------------------------------
@@ -47,11 +47,11 @@ return [
         'mysql' => [
             'driver' => 'mysql',
             'url' => env('DB_URL'),
-            'host' => env('CMS_MYSQL_HOST', '127.0.0.1'),
-            'port' => env('CMS_MYSQL_PORT', '3306'),
-            'database' => env('CMS_MYSQL_DATABASE', 'two_sudirman_v2'),
-            'username' => env('CMS_MYSQL_USERNAME', 'root'),
-            'password' => env('CMS_MYSQL_PASSWORD', ''),
+            'host' => env('MYSQL_HOST', '127.0.0.1'),
+            'port' => env('MYSQL_PORT', '3306'),
+            'database' => env('MYSQL_DATABASE', 'two_sudirman_v2'),
+            'username' => env('MYSQL_USERNAME', 'root'),
+            'password' => env('MYSQL_PASSWORD', ''),
             'unix_socket' => env('DB_SOCKET', ''),
             'charset' => env('DB_CHARSET', 'utf8mb4'),
             'collation' => env('DB_COLLATION', 'utf8mb4_unicode_ci'),
