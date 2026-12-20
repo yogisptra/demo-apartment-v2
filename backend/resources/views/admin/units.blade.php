@@ -14,13 +14,13 @@
 
       <div class="toolbar-actions">
         <form method="GET" action="{{ route('admin.units') }}" class="toolbar-actions">
-          <select name="category" class="form-select" style="width:145px;" onchange="this.form.submit()">
+          <select name="category" class="form-select filter-select" onchange="this.form.submit()">
             <option value="All">All Categories</option>
             @foreach(['2 Bedroom', '3 Bedroom', '4 Bedroom', 'Penthouse'] as $cat)
               <option value="{{ $cat }}" {{ $category === $cat ? 'selected' : '' }}>{{ $cat }}</option>
             @endforeach
           </select>
-          <input type="text" name="q" class="form-control" style="width:170px;" placeholder="Cari unit / zone..." value="{{ $search }}">
+          <input type="text" name="q" class="form-control filter-input" placeholder="Cari unit / zone..." value="{{ $search }}">
           <button type="submit" class="btn btn-outline btn-sm">Filter</button>
         </form>
         <button type="button" class="btn btn-outline btn-sm" onclick="openAdminModal('modalPortfolioCopy')">Header Copy</button>

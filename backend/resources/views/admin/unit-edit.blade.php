@@ -4,9 +4,9 @@
 @section('page_title', 'Edit Residence: ' . $unit->code)
 
 @section('content')
-  <div style="margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-    <a href="{{ route('admin.units') }}" class="btn btn-outline btn-sm">&larr; Back to Curated Residences</a>
-    <a href="/residences/{{ $unit->slug }}" target="_blank" class="btn btn-outline btn-sm">Open Public Detail Page (/residences/{{ $unit->slug }}) &nearr;</a>
+  <div class="unit-edit-head">
+    <a href="{{ route('admin.units') }}" class="btn btn-outline btn-sm">&larr; Back<span class="hide-sm"> to Curated Residences</span></a>
+    <a href="/residences/{{ $unit->slug }}" target="_blank" class="btn btn-outline btn-sm">Public Detail Page &nearr;</a>
   </div>
 
   <!-- Unit Core Details -->

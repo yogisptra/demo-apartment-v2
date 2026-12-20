@@ -18,9 +18,17 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 20px 16px;
       position: relative;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+    .ambient-wrap {
+      position: fixed;
+      inset: 0;
       overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
     }
     .ambient-glow {
       position: absolute;
@@ -124,11 +132,20 @@
       font-size: 11px;
       color: #6b7280;
     }
+    @media (max-width: 480px) {
+      .login-card { padding: 28px 20px; border-radius: 14px; }
+      .login-brand { margin-bottom: 24px; }
+      .login-brand img { height: 42px; margin-bottom: 10px; }
+      .brand-title { font-size: 16px; letter-spacing: 0.14em; }
+      .form-input { font-size: 16px; padding: 12px 14px; }
+    }
   </style>
 </head>
 <body>
-  <div class="ambient-glow ambient-1"></div>
-  <div class="ambient-glow ambient-2"></div>
+  <div class="ambient-wrap">
+    <div class="ambient-glow ambient-1"></div>
+    <div class="ambient-glow ambient-2"></div>
+  </div>
 
   <div class="login-card">
     <div class="login-brand">

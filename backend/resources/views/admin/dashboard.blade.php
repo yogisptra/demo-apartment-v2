@@ -85,7 +85,7 @@
         <div class="form-label">Meta Description</div>
         <div style="font-size:12px;color:var(--text-muted);line-height:1.5;">{{ $seoSettings['seo_description'] ?? '-' }}</div>
       </div>
-      <div class="form-group" style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:0;">
+      <div class="form-group" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:0;">
         <a href="{{ route('sitemap') }}" target="_blank" class="btn btn-outline btn-sm">Inspect sitemap.xml &nearr;</a>
         <a href="{{ route('robots') }}" target="_blank" class="btn btn-outline btn-sm">Inspect robots.txt &nearr;</a>
         <a href="/api/landing" target="_blank" class="btn btn-outline btn-sm">JSON /api/landing &nearr;</a>

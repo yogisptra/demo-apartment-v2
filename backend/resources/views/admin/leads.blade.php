@@ -12,13 +12,13 @@
       </div>
       <div class="toolbar-actions">
         <form method="GET" action="{{ route('admin.leads') }}" class="toolbar-actions">
-          <select name="status" class="form-select" style="width:140px;" onchange="this.form.submit()">
+          <select name="status" class="form-select filter-select" onchange="this.form.submit()">
             <option value="all">All Status</option>
             @foreach(['new', 'contacted', 'scheduled', 'closed', 'cancelled'] as $st)
               <option value="{{ $st }}" {{ $status === $st ? 'selected' : '' }}>{{ ucfirst($st) }}</option>
             @endforeach
           </select>
-          <input type="text" name="q" class="form-control" style="width:185px;" placeholder="Cari nama / HP..." value="{{ $search }}">
+          <input type="text" name="q" class="form-control filter-input" placeholder="Cari nama / HP..." value="{{ $search }}">
           <button type="submit" class="btn btn-outline btn-sm">Filter</button>
         </form>
         <a href="{{ route('admin.leads.export') }}" class="btn btn-primary btn-sm">Export CSV</a>

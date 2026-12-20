@@ -10,9 +10,9 @@
         <div class="card-title">Registered Subscribers ({{ $subscribers->total() }})</div>
         <div class="card-sub">Daftar email pelanggan Market Insights dari Footer landing page</div>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <form method="GET" action="{{ route('admin.subscribers') }}" style="display:flex;gap:8px;">
-          <input type="text" name="q" class="form-control" style="width:220px;" placeholder="Cari email..." value="{{ $search }}">
+      <div class="toolbar-actions">
+        <form method="GET" action="{{ route('admin.subscribers') }}" class="toolbar-actions">
+          <input type="text" name="q" class="form-control filter-input" placeholder="Cari email..." value="{{ $search }}">
           <button type="submit" class="btn btn-outline btn-sm">Search</button>
         </form>
         <a href="{{ route('admin.subscribers.export') }}" class="btn btn-primary btn-sm">Export CSV</a>

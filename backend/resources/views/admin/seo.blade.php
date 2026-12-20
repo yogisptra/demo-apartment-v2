@@ -64,7 +64,7 @@
               <div class="card-sub">Simulasi tampilan hasil pencarian Google secara real-time</div>
             </div>
           </div>
-          <div style="background:#fff;color:#202124;padding:18px;border-radius:10px;font-family:Arial,sans-serif;">
+          <div style="background:#fff;color:#202124;padding:18px;border-radius:10px;font-family:Arial,sans-serif;overflow-wrap:anywhere;">
             <div id="serpUrl" style="font-size:12px;color:#3c4043;margin-bottom:4px;">{{ $seo['seo_canonical_url'] ?? 'https://twosudirman.co.id' }}</div>
             <div id="serpTitle" style="font-size:19px;color:#1a0dab;font-weight:500;margin-bottom:4px;line-height:1.3;">{{ $seo['seo_title'] ?? '' }}</div>
             <div id="serpDesc" style="font-size:13px;color:#4d5156;line-height:1.45;">{{ $seo['seo_description'] ?? '' }}</div>
@@ -153,7 +153,7 @@
       </div>
 
       <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:8px;">
-        <div style="display:flex;gap:10px;">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
           <a href="{{ route('sitemap') }}" target="_blank" class="btn btn-outline btn-sm">Open /sitemap.xml &nearr;</a>
           <a href="{{ route('robots') }}" target="_blank" class="btn btn-outline btn-sm">Open /robots.txt &nearr;</a>
         </div>
