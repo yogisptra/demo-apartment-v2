@@ -93,7 +93,9 @@ function normalizeUnitDetails(rawDetails = {}) {
     normalized[slug] = {
       title: item.title,
       size: item.size,
+      startingPrice: item.startingPrice || '',
       zone: item.zoneLabel || item.zone,
+      description: item.description || '',
       gallery,
       floorplans,
       viewImg: fallbackSrc,
