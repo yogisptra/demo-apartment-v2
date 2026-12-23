@@ -186,7 +186,7 @@ export default function UnitDetailPage({ unitSlug, onBack, onSelectUnit, onBookV
               </h2>
             </div>
             <span className="unit-gallery-counter">
-              0{galIdx + 1} / 0{gallery.length}
+              {String(galIdx + 1).padStart(2, '0')} / {String(gallery.length).padStart(2, '0')}
             </span>
           </div>
 

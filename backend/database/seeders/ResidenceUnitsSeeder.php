@@ -35,6 +35,30 @@ class ResidenceUnitsSeeder extends Seeder
             ['label' => 'Air Conditioning', 'val' => 'Daikin VRV System with Fresh Air Filtration'],
         ];
 
+        $all2brPlans = [
+            '2br-a' => ['name' => 'Type A (175 sqm)', 'size' => '175 sqm', 'image_path' => '/assets/images/floorplans/2br-type-a-175sqm.jpg'],
+            '2br-b' => ['name' => 'Type B (182 sqm)', 'size' => '182 sqm', 'image_path' => '/assets/images/floorplans/2br-type-b-182sqm.jpg'],
+            '2br-c' => ['name' => 'Type C (192 sqm)', 'size' => '192 sqm', 'image_path' => '/assets/images/floorplans/2br-type-c-192sqm.jpg'],
+            '2br-d' => ['name' => 'Type D (176 sqm)', 'size' => '176 sqm', 'image_path' => '/assets/images/floorplans/2br-type-d-176sqm.jpg'],
+            '2br-e' => ['name' => 'Type E (175 sqm)', 'size' => '175 sqm', 'image_path' => '/assets/images/floorplans/2br-type-e-175sqm.jpg'],
+        ];
+
+        $all3brPlans = [
+            '3br-a' => ['name' => 'Type A (259 sqm)', 'size' => '259 sqm', 'image_path' => '/assets/images/floorplans/3br-type-a-259sqm.jpg'],
+            '3br-b' => ['name' => 'Type B (277 sqm)', 'size' => '277 sqm', 'image_path' => '/assets/images/floorplans/3br-type-b-277sqm.jpg'],
+            '3br-c' => ['name' => 'Type C (256 sqm)', 'size' => '256 sqm', 'image_path' => '/assets/images/floorplans/3br-type-c-256sqm.jpg'],
+        ];
+
+        $prioritizePlan = static function (array $map, string $primaryKey): array {
+            $ordered = [$map[$primaryKey]];
+            foreach ($map as $key => $plan) {
+                if ($key !== $primaryKey) {
+                    $ordered[] = $plan;
+                }
+            }
+            return $ordered;
+        };
+
         return [
             [
                 'slug' => '2br-a',
@@ -63,14 +87,18 @@ class ResidenceUnitsSeeder extends Seeder
                     ['image_path' => '/assets/images/show-units/2br/2br_02.jpg', 'caption' => 'Open-Plan Dining & Foyer Area'],
                     ['image_path' => '/assets/images/show-units/2br/2br_03.jpg', 'caption' => 'Grand Marble Living Room Lounge'],
                     ['image_path' => '/assets/images/show-units/2br/2br_04.jpg', 'caption' => 'Master Suite with Floor-to-Ceiling Facade'],
+                    ['image_path' => '/assets/images/show-units/2br/2br_05.jpg', 'caption' => 'Master Bedroom Study & Vanity Corner'],
                     ['image_path' => '/assets/images/show-units/2br/2br_06.jpg', 'caption' => 'Master Ensuite with Italian Marble Slab'],
                     ['image_path' => '/assets/images/show-units/2br/2br_07.jpg', 'caption' => 'Gourmet Kitchen Island & Sub-Zero Suite'],
+                    ['image_path' => '/assets/images/show-units/2br/2br_08.jpg', 'caption' => 'Designer Marble Kitchen Backsplash'],
                     ['image_path' => '/assets/images/show-units/2br/2br_09.jpg', 'caption' => 'Master Walk-in Wardrobe System'],
                     ['image_path' => '/assets/images/show-units/2br/2br_10.jpg', 'caption' => 'Private Lift Lobby Direct Foyer'],
+                    ['image_path' => '/assets/images/show-units/2br/2br_11.jpg', 'caption' => 'Balcony Skyline Outlook'],
+                    ['image_path' => '/assets/images/show-units/2br/2br_12.jpg', 'caption' => 'Double Marble Vanity & Backlit Mirror'],
+                    ['image_path' => '/assets/images/show-units/2br/2br_13.jpg', 'caption' => 'Powder Room with Designer Fixtures'],
+                    ['image_path' => '/assets/images/show-units/2br/2br_14.jpg', 'caption' => 'Second Bedroom with CBD View'],
                 ],
-                'plans' => [
-                    ['name' => 'Type A — Show Unit (175 sqm)', 'size' => '175 sqm', 'image_path' => '/assets/images/floorplans/2br-type-a-175sqm.jpg'],
-                ],
+                'plans' => $prioritizePlan($all2brPlans, '2br-a'),
             ],
             [
                 'slug' => '2br-b',
@@ -103,9 +131,7 @@ class ResidenceUnitsSeeder extends Seeder
                     ['image_path' => '/assets/images/show-units/2br/2br_12.jpg', 'caption' => 'Double Marble Vanity & Backlit Mirror'],
                     ['image_path' => '/assets/images/show-units/2br/2br_14.jpg', 'caption' => 'Second Bedroom with CBD View'],
                 ],
-                'plans' => [
-                    ['name' => 'Type B (182 sqm)', 'size' => '182 sqm', 'image_path' => '/assets/images/floorplans/2br-type-b-182sqm.jpg'],
-                ],
+                'plans' => $prioritizePlan($all2brPlans, '2br-b'),
             ],
             [
                 'slug' => '2br-c',
@@ -137,9 +163,7 @@ class ResidenceUnitsSeeder extends Seeder
                     ['image_path' => '/assets/images/show-units/2br/2br_11.jpg', 'caption' => 'Balcony Skyline Outlook'],
                     ['image_path' => '/assets/images/show-units/2br/2br_13.jpg', 'caption' => 'Powder Room with Designer Fixtures'],
                 ],
-                'plans' => [
-                    ['name' => 'Type C (192 sqm)', 'size' => '192 sqm', 'image_path' => '/assets/images/floorplans/2br-type-c-192sqm.jpg'],
-                ],
+                'plans' => $prioritizePlan($all2brPlans, '2br-c'),
             ],
             [
                 'slug' => '2br-d',
@@ -171,9 +195,7 @@ class ResidenceUnitsSeeder extends Seeder
                     ['image_path' => '/assets/images/show-units/2br/2br_10.jpg', 'caption' => 'Private Lift Lobby Direct Foyer'],
                     ['image_path' => '/assets/images/show-units/2br/2br_14.jpg', 'caption' => 'Second Bedroom with CBD View'],
                 ],
-                'plans' => [
-                    ['name' => 'Type D (176 sqm)', 'size' => '176 sqm', 'image_path' => '/assets/images/floorplans/2br-type-d-176sqm.jpg'],
-                ],
+                'plans' => $prioritizePlan($all2brPlans, '2br-d'),
             ],
             [
                 'slug' => '2br-e',
@@ -205,9 +227,7 @@ class ResidenceUnitsSeeder extends Seeder
                     ['image_path' => '/assets/images/show-units/2br/2br_12.jpg', 'caption' => 'Double Marble Vanity & Backlit Mirror'],
                     ['image_path' => '/assets/images/show-units/2br/2br_13.jpg', 'caption' => 'Powder Room with Designer Fixtures'],
                 ],
-                'plans' => [
-                    ['name' => 'Type E (175 sqm)', 'size' => '175 sqm', 'image_path' => '/assets/images/floorplans/2br-type-e-175sqm.jpg'],
-                ],
+                'plans' => $prioritizePlan($all2brPlans, '2br-e'),
             ],
             [
                 'slug' => '3br-a',
@@ -238,12 +258,14 @@ class ResidenceUnitsSeeder extends Seeder
                     ['image_path' => '/assets/images/show-units/3br/3br_03.jpg', 'caption' => 'Gourmet Marble Show Kitchen Island'],
                     ['image_path' => '/assets/images/show-units/3br/3br_04.jpg', 'caption' => 'Master Bedroom Suite Horizon Window'],
                     ['image_path' => '/assets/images/show-units/3br/3br_05.jpg', 'caption' => 'Master Ensuite with Freestanding Soak Tub'],
+                    ['image_path' => '/assets/images/show-units/3br/3br_06.jpg', 'caption' => 'Second Bedroom Executive Suite'],
+                    ['image_path' => '/assets/images/show-units/3br/3br_07.jpg', 'caption' => 'Third Bedroom / Deluxe Guest Suite'],
                     ['image_path' => '/assets/images/show-units/3br/3br_08.jpg', 'caption' => 'Private Elevator Direct Entry Foyer'],
+                    ['image_path' => '/assets/images/show-units/3br/3br_09.jpg', 'caption' => 'Master Dressing Room & Bespoke Wardrobe'],
+                    ['image_path' => '/assets/images/show-units/3br/3br_11.jpg', 'caption' => 'Wet Kitchen & Service Preparation Area'],
                     ['image_path' => '/assets/images/show-units/3br/3br_12.jpg', 'caption' => 'Deep Covered Sky Balcony with City View'],
                 ],
-                'plans' => [
-                    ['name' => 'Type A — Show Unit (259 sqm)', 'size' => '259 sqm', 'image_path' => '/assets/images/floorplans/3br-type-a-259sqm.jpg'],
-                ],
+                'plans' => $prioritizePlan($all3brPlans, '3br-a'),
             ],
             [
                 'slug' => '3br-b',
@@ -277,9 +299,7 @@ class ResidenceUnitsSeeder extends Seeder
                     ['image_path' => '/assets/images/show-units/3br/3br_15.jpg', 'caption' => 'Guest Powder Room with Marble Basin'],
                     ['image_path' => '/assets/images/show-units/3br/3br_19.jpg', 'caption' => 'Second Ensuite Marble Shower Suite'],
                 ],
-                'plans' => [
-                    ['name' => 'Type B (277 sqm)', 'size' => '277 sqm', 'image_path' => '/assets/images/floorplans/3br-type-b-277sqm.jpg'],
-                ],
+                'plans' => $prioritizePlan($all3brPlans, '3br-b'),
             ],
             [
                 'slug' => '3br-c',
@@ -313,9 +333,7 @@ class ResidenceUnitsSeeder extends Seeder
                     ['image_path' => '/assets/images/show-units/3br/3br_18.jpg', 'caption' => 'Private Lift Foyer Arrival Lounge'],
                     ['image_path' => '/assets/images/show-units/3br/3br_21.jpg', 'caption' => 'Evening Residence Horizon Living Room'],
                 ],
-                'plans' => [
-                    ['name' => 'Type C (256 sqm)', 'size' => '256 sqm', 'image_path' => '/assets/images/floorplans/3br-type-c-256sqm.jpg'],
-                ],
+                'plans' => $prioritizePlan($all3brPlans, '3br-c'),
             ],
             [
                 'slug' => '4br-b',
@@ -397,9 +415,9 @@ class ResidenceUnitsSeeder extends Seeder
     }
 
     /**
-     * Non-destructive unit seeder: adds missing residence unit types (and their
-     * gallery photos + floor plans) without overwriting existing units, settings,
-     * admin users, hero slides, leads, or subscribers.
+     * Non-destructive unit seeder: adds missing residence unit types and
+     * completes any missing gallery photos or floor plans by image_path
+     * without overwriting existing units, settings, admin users, or leads.
      */
     public function run(): void
     {
@@ -410,25 +428,25 @@ class ResidenceUnitsSeeder extends Seeder
 
             $unit = UnitType::firstOrCreate(['slug' => $u['slug']], $u);
 
-            if ($unit->galleryPhotos()->count() === 0) {
-                foreach ($photos as $i => $p) {
-                    $unit->galleryPhotos()->create([
-                        'image_path' => $p['image_path'],
+            foreach ($photos as $i => $p) {
+                $unit->galleryPhotos()->firstOrCreate(
+                    ['image_path' => $p['image_path']],
+                    [
                         'caption' => $p['caption'],
                         'order' => $i + 1,
-                    ]);
-                }
+                    ]
+                );
             }
 
-            if ($unit->floorPlans()->count() === 0) {
-                foreach ($plans as $i => $fp) {
-                    $unit->floorPlans()->create([
+            foreach ($plans as $i => $fp) {
+                $unit->floorPlans()->firstOrCreate(
+                    ['image_path' => $fp['image_path']],
+                    [
                         'name' => $fp['name'],
                         'size' => $fp['size'],
-                        'image_path' => $fp['image_path'],
                         'order' => $i + 1,
-                    ]);
-                }
+                    ]
+                );
             }
         }
     }

@@ -406,6 +406,24 @@ const SHARED_3BR_SPECS = [
   { label: 'Air Conditioning', val: 'Daikin VRV System with Fresh Air Filtration' },
 ];
 
+const ALL_2BR_PLANS = {
+  '2br-a': { name: 'Type A (175 sqm)', src: '/assets/images/floorplans/2br-type-a-175sqm.jpg' },
+  '2br-b': { name: 'Type B (182 sqm)', src: '/assets/images/floorplans/2br-type-b-182sqm.jpg' },
+  '2br-c': { name: 'Type C (192 sqm)', src: '/assets/images/floorplans/2br-type-c-192sqm.jpg' },
+  '2br-d': { name: 'Type D (176 sqm)', src: '/assets/images/floorplans/2br-type-d-176sqm.jpg' },
+  '2br-e': { name: 'Type E (175 sqm)', src: '/assets/images/floorplans/2br-type-e-175sqm.jpg' },
+};
+
+const ALL_3BR_PLANS = {
+  '3br-a': { name: 'Type A (259 sqm)', src: '/assets/images/floorplans/3br-type-a-259sqm.jpg' },
+  '3br-b': { name: 'Type B (277 sqm)', src: '/assets/images/floorplans/3br-type-b-277sqm.jpg' },
+  '3br-c': { name: 'Type C (256 sqm)', src: '/assets/images/floorplans/3br-type-c-256sqm.jpg' },
+};
+
+function prioritizePlans(map, primaryKey) {
+  return [map[primaryKey], ...Object.entries(map).filter(([k]) => k !== primaryKey).map(([, v]) => v)];
+}
+
 export const UNIT_DETAILS = {
   '2br-a': {
     title: '2 Bedroom Type A Residence',
@@ -418,12 +436,18 @@ export const UNIT_DETAILS = {
       { src: '/assets/images/show-units/2br/2br_02.jpg', label: 'Open-Plan Dining & Foyer Area' },
       { src: '/assets/images/show-units/2br/2br_03.jpg', label: 'Grand Marble Living Room Lounge' },
       { src: '/assets/images/show-units/2br/2br_04.jpg', label: 'Master Suite with Floor-to-Ceiling Facade' },
+      { src: '/assets/images/show-units/2br/2br_05.jpg', label: 'Master Bedroom Study & Vanity Corner' },
       { src: '/assets/images/show-units/2br/2br_06.jpg', label: 'Master Ensuite with Italian Marble Slab' },
       { src: '/assets/images/show-units/2br/2br_07.jpg', label: 'Gourmet Kitchen Island & Sub-Zero Suite' },
+      { src: '/assets/images/show-units/2br/2br_08.jpg', label: 'Designer Marble Kitchen Backsplash' },
       { src: '/assets/images/show-units/2br/2br_09.jpg', label: 'Master Walk-in Wardrobe System' },
       { src: '/assets/images/show-units/2br/2br_10.jpg', label: 'Private Lift Lobby Direct Foyer' },
+      { src: '/assets/images/show-units/2br/2br_11.jpg', label: 'Balcony Skyline Outlook' },
+      { src: '/assets/images/show-units/2br/2br_12.jpg', label: 'Double Marble Vanity & Backlit Mirror' },
+      { src: '/assets/images/show-units/2br/2br_13.jpg', label: 'Powder Room with Designer Fixtures' },
+      { src: '/assets/images/show-units/2br/2br_14.jpg', label: 'Second Bedroom with CBD View' },
     ],
-    floorplans: [{ name: 'Type A — Show Unit (175 sqm)', src: '/assets/images/floorplans/2br-type-a-175sqm.jpg' }],
+    floorplans: prioritizePlans(ALL_2BR_PLANS, '2br-a'),
     viewImg: '/assets/images/views/high-zone-north-thamrin.jpg',
     viewLabel: 'North Thamrin & Monas Horizon (Keyplan 01 / 2A)',
     specs: SHARED_2BR_SPECS,
@@ -443,7 +467,7 @@ export const UNIT_DETAILS = {
       { src: '/assets/images/show-units/2br/2br_12.jpg', label: 'Double Marble Vanity & Backlit Mirror' },
       { src: '/assets/images/show-units/2br/2br_14.jpg', label: 'Second Bedroom with CBD View' },
     ],
-    floorplans: [{ name: 'Type B (182 sqm)', src: '/assets/images/floorplans/2br-type-b-182sqm.jpg' }],
+    floorplans: prioritizePlans(ALL_2BR_PLANS, '2br-b'),
     viewImg: '/assets/images/views/mid-zone-south-scbd.jpg',
     viewLabel: 'South Sudirman & SCBD Horizon (Keyplan 02 / 2B)',
     specs: SHARED_2BR_SPECS,
@@ -462,7 +486,7 @@ export const UNIT_DETAILS = {
       { src: '/assets/images/show-units/2br/2br_11.jpg', label: 'Balcony Skyline Outlook' },
       { src: '/assets/images/show-units/2br/2br_13.jpg', label: 'Powder Room with Designer Fixtures' },
     ],
-    floorplans: [{ name: 'Type C (192 sqm)', src: '/assets/images/floorplans/2br-type-c-192sqm.jpg' }],
+    floorplans: prioritizePlans(ALL_2BR_PLANS, '2br-c'),
     viewImg: '/assets/images/views/high-zone-east-menteng.jpg',
     viewLabel: 'North-East Thamrin & Menteng View (Keyplan 03 / 2C)',
     specs: SHARED_2BR_SPECS,
@@ -481,7 +505,7 @@ export const UNIT_DETAILS = {
       { src: '/assets/images/show-units/2br/2br_10.jpg', label: 'Private Lift Lobby Direct Foyer' },
       { src: '/assets/images/show-units/2br/2br_14.jpg', label: 'Second Bedroom with CBD View' },
     ],
-    floorplans: [{ name: 'Type D (176 sqm)', src: '/assets/images/floorplans/2br-type-d-176sqm.jpg' }],
+    floorplans: prioritizePlans(ALL_2BR_PLANS, '2br-d'),
     viewImg: '/assets/images/views/mid-zone-south-scbd.jpg',
     viewLabel: 'South Sudirman Financial Horizon (Keyplan 05 / 2D)',
     specs: SHARED_2BR_SPECS,
@@ -500,7 +524,7 @@ export const UNIT_DETAILS = {
       { src: '/assets/images/show-units/2br/2br_12.jpg', label: 'Double Marble Vanity & Backlit Mirror' },
       { src: '/assets/images/show-units/2br/2br_13.jpg', label: 'Powder Room with Designer Fixtures' },
     ],
-    floorplans: [{ name: 'Type E (175 sqm)', src: '/assets/images/floorplans/2br-type-e-175sqm.jpg' }],
+    floorplans: prioritizePlans(ALL_2BR_PLANS, '2br-e'),
     viewImg: '/assets/images/views/low-zone-north-thamrin.jpg',
     viewLabel: 'North Thamrin & Park Horizon (Keyplan 03 / 2E)',
     specs: SHARED_2BR_SPECS,
@@ -518,10 +542,14 @@ export const UNIT_DETAILS = {
       { src: '/assets/images/show-units/3br/3br_03.jpg', label: 'Gourmet Marble Show Kitchen Island' },
       { src: '/assets/images/show-units/3br/3br_04.jpg', label: 'Master Bedroom Suite Horizon Window' },
       { src: '/assets/images/show-units/3br/3br_05.jpg', label: 'Master Ensuite with Freestanding Soak Tub' },
+      { src: '/assets/images/show-units/3br/3br_06.jpg', label: 'Second Bedroom Executive Suite' },
+      { src: '/assets/images/show-units/3br/3br_07.jpg', label: 'Third Bedroom / Deluxe Guest Suite' },
       { src: '/assets/images/show-units/3br/3br_08.jpg', label: 'Private Elevator Direct Entry Foyer' },
+      { src: '/assets/images/show-units/3br/3br_09.jpg', label: 'Master Dressing Room & Bespoke Wardrobe' },
+      { src: '/assets/images/show-units/3br/3br_11.jpg', label: 'Wet Kitchen & Service Preparation Area' },
       { src: '/assets/images/show-units/3br/3br_12.jpg', label: 'Deep Covered Sky Balcony with City View' },
     ],
-    floorplans: [{ name: 'Type A — Show Unit (259 sqm)', src: '/assets/images/floorplans/3br-type-a-259sqm.jpg' }],
+    floorplans: prioritizePlans(ALL_3BR_PLANS, '3br-a'),
     viewImg: '/assets/images/views/high-zone-north-thamrin.jpg',
     viewLabel: 'North Thamrin & Monas Panorama (Keyplan 06 / 3A)',
     specs: SHARED_3BR_SPECS,
@@ -542,7 +570,7 @@ export const UNIT_DETAILS = {
       { src: '/assets/images/show-units/3br/3br_15.jpg', label: 'Guest Powder Room with Marble Basin' },
       { src: '/assets/images/show-units/3br/3br_19.jpg', label: 'Second Ensuite Marble Shower Suite' },
     ],
-    floorplans: [{ name: 'Type B (277 sqm)', src: '/assets/images/floorplans/3br-type-b-277sqm.jpg' }],
+    floorplans: prioritizePlans(ALL_3BR_PLANS, '3br-b'),
     viewImg: '/assets/images/views/high-zone-south-scbd.jpg',
     viewLabel: 'South Sudirman & SCBD Skyline (Keyplan 07 / 3B)',
     specs: SHARED_3BR_SPECS,
@@ -563,7 +591,7 @@ export const UNIT_DETAILS = {
       { src: '/assets/images/show-units/3br/3br_18.jpg', label: 'Private Lift Foyer Arrival Lounge' },
       { src: '/assets/images/show-units/3br/3br_21.jpg', label: 'Evening Residence Horizon Living Room' },
     ],
-    floorplans: [{ name: 'Type C (256 sqm)', src: '/assets/images/floorplans/3br-type-c-256sqm.jpg' }],
+    floorplans: prioritizePlans(ALL_3BR_PLANS, '3br-c'),
     viewImg: '/assets/images/views/low-zone-south-scbd.jpg',
     viewLabel: 'South Sudirman & Senopati Horizon (Keyplan 07 / 3C)',
     specs: SHARED_3BR_SPECS,
